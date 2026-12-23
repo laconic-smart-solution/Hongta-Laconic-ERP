@@ -440,6 +440,9 @@
     "bill_mail": "Need email acknowledgement",
     "bill_direct": "Pay direct — no billing",
     "needs_po": "Needs PO",
+    "bill_doc_uploading": "Uploading…",
+    "bill_doc_upload_failed": "Upload failed. The file was not saved. Please try again.",
+    "bill_doc_open_failed": "This file cannot be opened. Please upload it again.",
     "footer": "{{shown}} of {{total}} customers"
   },
   "grp": {

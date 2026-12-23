@@ -440,6 +440,9 @@
     "bill_mail": "需邮件回执",
     "bill_direct": "直接付款、无需放单",
     "needs_po": "需要 PO",
+    "bill_doc_uploading": "上传中…",
+    "bill_doc_upload_failed": "上传失败，文件未保存，请重试",
+    "bill_doc_open_failed": "无法打开此文件，请重新上传",
     "footer": "显示 {{shown}} / {{total}} 位"
   },
   "grp": {

@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { FILTER_SELECT_CLASS } from "@/constants/filter";
+import { openBillDoc, uploadBillDoc } from "@/features/ops/lib/bill-doc";
 import type { CustomerRow, GroupRow } from "@/features/ops/lib/ops-collections";
 import { cn } from "@/util/cn";
 
@@ -72,6 +74,9 @@ export function CustomerDialog({
   const { t } = useTranslation("ops");
   const { t: tCommon } = useTranslation("common");
   const billDocInputRef = useRef<HTMLInputElement>(null);
+  // Changes whenever the form is reset, so a slow upload cannot land on another customer.
+  const formVersionRef = useRef(0);
+  const [isUploadingBillDoc, setIsUploadingBillDoc] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
   const [uploadConfirmOpen, setUploadConfirmOpen] = useState(false);
   const [uploadConfirmed, setUploadConfirmed] = useState(false);
@@ -98,6 +103,8 @@ export function CustomerDialog({
   const [orderNote, setOrderNote] = useState("");
 
   useEffect(() => {
+    formVersionRef.current += 1;
+    setIsUploadingBillDoc(false);
     if (!open) return;
     setFullscreen(false);
     setCode(row?.code ?? "");
@@ -135,6 +142,24 @@ export function CustomerDialog({
     if (selectedGroupOverride) setGroup(selectedGroupOverride);
   }, [selectedGroupOverride]);
 
+  const handleBillDocUpload = async (file: File) => {
+    const formVersion = formVersionRef.current;
+    setIsUploadingBillDoc(true);
+    try {
+      const saved = await uploadBillDoc(file);
+      if (formVersion === formVersionRef.current) setBillDocUrl(saved);
+    } catch {
+      toast.error(t("cust.bill_doc_upload_failed"));
+    } finally {
+      if (formVersion === formVersionRef.current) setIsUploadingBillDoc(false);
+    }
+  };
+
+  const handleBillDocOpen = () => {
+    if (!billDocUrl) return;
+    openBillDoc(billDocUrl).catch(() => toast.error(t("cust.bill_doc_open_failed")));
+  };
+
   const contacts = row?.contacts ?? [];
   const legacyCreditHint = !row?.creditDays && extractCreditDays(row) && row?.creditTerm ? `(${row.creditTerm})` : "";
 
@@ -171,7 +196,7 @@ export function CustomerDialog({
           className="mt-1 space-y-3"
           onSubmit={(event) => {
             event.preventDefault();
-            if (readOnly) return;
+            if (readOnly || isUploadingBillDoc) return;
             onSave({
               id: row?.id,
               code: code.trim(),
@@ -401,41 +426,37 @@ export function CustomerDialog({
                 onChange={(e) => {
                   const file = e.target.files?.[0];
                   e.target.value = "";
-                  if (!file) return;
-                  const url = URL.createObjectURL(file);
-                  setBillDocUrl(url);
+                  if (file) void handleBillDocUpload(file);
                 }}
               />
               {!readOnly ? (
                 <button
                   type="button"
+                  disabled={isUploadingBillDoc}
                   onClick={() => {
                     setUploadConfirmed(false);
                     setUploadConfirmOpen(true);
                   }}
-                  className="rounded-md border border-sky-300 bg-sky-50 px-2.5 py-1.5 text-xs font-medium text-sky-700 hover:bg-sky-100"
+                  className="rounded-md border border-sky-300 bg-sky-50 px-2.5 py-1.5 text-xs font-medium text-sky-700 hover:bg-sky-100 disabled:opacity-50"
                 >
-                  📤 Upload
+                  📤 {isUploadingBillDoc ? t("cust.bill_doc_uploading") : "Upload"}
                 </button>
               ) : null}
               <button
                 type="button"
-                onClick={() => {
-                  if (billDocUrl) window.open(billDocUrl, "_blank", "noopener,noreferrer");
-                }}
+                onClick={handleBillDocOpen}
                 className="rounded-md border border-violet-300 bg-violet-50 px-2.5 py-1.5 text-xs font-medium text-violet-700 hover:bg-violet-100"
               >
                 👁 View
               </button>
               {billDocUrl ? (
-                <a
-                  href={billDocUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  type="button"
+                  onClick={handleBillDocOpen}
                   className="text-xs font-bold text-sky-700 hover:underline"
                 >
                   📄 Open file
-                </a>
+                </button>
               ) : (
                 <span className="text-[11.5px] text-emerald-600">— No file available</span>
               )}
@@ -550,7 +571,7 @@ export function CustomerDialog({
                 {tCommon("cancel")}
               </Button>
               {!readOnly ? (
-                <Button type="submit" disabled={saving}>
+                <Button type="submit" disabled={saving || isUploadingBillDoc}>
                   {tCommon("save")}
                 </Button>
               ) : null}

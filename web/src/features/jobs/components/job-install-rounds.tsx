@@ -1,14 +1,24 @@
 import { useEffect, useState } from "react";
+import { useFormContext } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { NEW_JOB_ID } from "@/features/jobs/job-form-map";
+import type { JobFormValues } from "@/features/jobs/job-form-schema";
 import { visitTimeline, type VisitLike } from "@/features/jobs/lib/install-rounds";
 import { getPurchasingQueues, upsertInstallRound } from "@/shared/services/phase2.service";
 import { useUiStore } from "@/shared/stores/ui-store";
+import type { TrackerStatus } from "@/util/tracker-job";
 
-export function JobInstallRounds() {
+interface JobInstallRoundsProps {
+  tracker?: TrackerStatus;
+}
+
+export function JobInstallRounds({ tracker }: JobInstallRoundsProps) {
+  const { t } = useTranslation("billing");
+  const { getValues } = useFormContext<JobFormValues>();
   const openJobId = useUiStore((s) => s.openJobId);
   const [timeline, setTimeline] = useState<VisitLike[]>([]);
   const [queues, setQueues] = useState<Record<string, VisitLike[]>>({});
@@ -31,7 +41,7 @@ export function JobInstallRounds() {
         wageEntry: data.wageEntry || [],
       });
     } catch {
-      setTimeline(visitTimeline({}));
+      setTimeline(visitTimeline({ installDate: getValues("installDate"), installRounds: tracker?.installRounds }));
     }
   }
 
@@ -53,6 +63,8 @@ export function JobInstallRounds() {
     }
   }
 
+  const isDone = (visit: VisitLike) => (visit.kind === "main" ? tracker?.installDone : visit.done);
+
   return (
     <section className="mt-3 rounded-[12px] border border-border p-3">
       <div className="mb-2 text-[13px] font-extrabold">Install rounds / visits</div>
@@ -70,6 +82,7 @@ export function JobInstallRounds() {
         {timeline.map((v) => (
           <li key={`${v.id}-${v.displayNo}`}>
             #{String(v.displayNo)} · {String(v.date || "—")} · {String(v.type || "")} · seq={String(v.seq)}
+            {isDone(v) ? ` · ${t("job.install_done")}` : ""}
           </li>
         ))}
       </ul>

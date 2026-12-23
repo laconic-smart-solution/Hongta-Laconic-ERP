@@ -4,6 +4,7 @@ import type { InstallMode, OrderType } from "@/constants/order-types";
 import type { StageKey } from "@/constants/stages";
 import { STAGES } from "@/constants/stages";
 import { storeGet, storeSave } from "@/shared/services/store.service";
+import { readTrackerStatus, trackerStageDate, type TrackerStatus } from "@/util/tracker-job";
 
 const JOB_EXTRAS = "job-extras";
 
@@ -169,6 +170,8 @@ export interface Job {
   customerId?: number;
   ownerEmail?: string;
   orderId?: number;
+  /** Set only when the job was loaded from the old tracker's record. */
+  tracker?: TrackerStatus;
 }
 
 interface ProjectDto {
@@ -470,7 +473,7 @@ export function storeProjectToJob(raw: Record<string, unknown>, id: string): Job
     Record<string, unknown> | undefined
   >;
   const stageDoc = (k: string) => str(stages[k]?.docNumber);
-  const stageDate = (k: string) => str(stages[k]?.date).slice(0, 10);
+  const stageDate = (k: string) => trackerStageDate(stages[k]);
   const stageAmt = (k: string) => num(stages[k]?.amount);
   const qtNo = stageDoc("QT") || str(raw.qtNumber);
   const soNo = stageDoc("SO") || str(raw.docNumber);
@@ -584,17 +587,18 @@ export function storeProjectToJob(raw: Record<string, unknown>, id: string): Job
     optDr: Boolean(raw.drNeeded),
     aiDate: stageDate("AI"),
     aiAmount: stageAmt("AI"),
-    aiPaid: num(stages.AI?.paid),
+    aiPaid: num(stages.AI?.paidAmount),
     ivDate: stageDate("IV"),
     ivAmount: stageAmt("IV"),
     biDate: stageDate("BI"),
     biAmount: stageAmt("BI"),
     reDate: stageDate("PAID"),
     reAmount: stageAmt("PAID"),
-    rePaid: num(stages.PAID?.paid),
+    rePaid: num(stages.PAID?.paidAmount),
     notes: str(raw.notes),
     statusText: str(raw.statusText) || "ยังไม่ระบุสถานะ · 未指定状态",
     qtApproved: Boolean(raw.qtApproved),
+    tracker: readTrackerStatus(raw),
   };
 }
 

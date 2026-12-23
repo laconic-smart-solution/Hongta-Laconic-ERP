@@ -624,6 +624,7 @@
     "file_ph": "Paste file link",
     "remove_file": "Remove",
     "release_ok": "Released to production",
+    "install_done": "✅ Installed",
     "release_fail": "Release failed",
     "no_product": "No products in catalog yet",
     "shot_ok": "Photo saved to board",

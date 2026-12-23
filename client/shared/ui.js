@@ -50,7 +50,7 @@ export function _viewImg(raw, title) {
   }).join("");
   ov.innerHTML = `
     <div style="display:flex;align-items:center;gap:10px;color:#fff;margin-bottom:10px;flex:0 0 auto;">
-      <span style="font-weight:800;font-size:15px;">👁 ${title || "ดูรูป · 查看图片"}</span>
+      <span style="font-weight:800;font-size:15px;">👁 ${escapeAttr(title || "ดูรูป · 查看图片")}</span>
       <span style="font-size:12px;color:#cbd5e1;">${urls.length > 1 ? urls.length + " รูป · 张" : ""}</span>
       <button id="_vimg-close" style="margin-left:auto;background:#e11d48;color:#fff;border:none;border-radius:8px;padding:7px 16px;font-size:14px;font-weight:800;cursor:pointer;">✕ ปิด · 关闭</button>
     </div>

@@ -28,7 +28,7 @@ window._exportReconcileBucket = _exportReconcileBucket; // 🧩 重构批3.3b: �
 window._reconExportList = _reconExportList;         // 🧩 重构批3.3c: 保留原 window 挂载(供inline onclick调用)
 window._outDrillExport = _outDrillExport;           // 🧩 重构批3.3c: 保留原 window 挂载(供inline onclick调用)
 import { _printJob, _prodSheet, _deliveryTemplate, _rushFormPrint } from "./shared/prints.js?v=5.1174.0";   // 🧩 重构批3.4/3.5: 打印文档(工单存档/生产单/客户交付/加急审批表)搬独立模块; v5.1143 并入 _fmtWhen
-import { toast, _viewImg, _viewImgUrls, drivePreviewUrl, wireSafeBackdropClose, wireModalExpand } from "./shared/ui.js?v=5.1141.0";   // 🧩 重构批ui: 共享UI(toast + 看图弹窗 + Drive预览链接 + 通用弹窗助手); 本体搬出, window.* 桥接保留
+import { toast, _viewImg, _viewImgUrls, drivePreviewUrl, wireSafeBackdropClose, wireModalExpand } from "./shared/ui.js?v=5.1183.1";   // 🧩 重构批ui: 共享UI(toast + 看图弹窗 + Drive预览链接 + 通用弹窗助手); 本体搬出, window.* 桥接保留
 import { normTH, thBare, custName, _permEsc, _recNormSO, _normSO, _pcJs } from "./shared/text.js?v=5.1142.0";   // 🧩 重构批text: 纯文本/匹配工具搬独立模块; ?v= 跟版本一起升
 import { _sumCardsHTML, _deptStageCardsHTML } from "./shared/render-cards.js?v=5.1144.0";   // 🧩 重构批5a: 汇总/部门阶段展示卡渲染搬独立模块; ?v= 跟版本一起升
 import { computeStagesForCurrent, applyOrderTypeUI, captureModalDraft } from "./shared/form-helpers.js?v=5.1164.0";   // 🧩 重构批5b-1: 表单自洽助手(算阶段/换类型显隐/抓草稿)搬独立模块; ?v= 跟版本一起升
@@ -822,7 +822,7 @@ function _whRenderBalance() {
     // 📷 รูป — ขายป้ายไม่เห็นรูปก็เสนอลูกค้าไม่ได้ (ใช้รูปบัตรสินค้าก่อน ไม่มีค่อยใช้รูปตอนรับเข้า)
     const pics = (Array.isArray(it.photos) && it.photos.length) ? it.photos : ((r.lin && Array.isArray(r.lin.photos)) ? r.lin.photos : []);
     const picCell = pics.length
-      ? `<img src="${escapeAttr(_driveImageUrl(pics[0]))}" onclick="window._viewImg('${escapeAttr(pics[0])}','${escapeAttr(it.name || "")}')" title="กดดูรูปใหญ่ · 点看大图" style="width:38px;height:38px;object-fit:cover;border-radius:6px;border:1px solid var(--border);cursor:pointer;" onerror="this.style.display='none'" />${pics.length > 1 ? `<small style="color:var(--text-muted);"> +${pics.length - 1}</small>` : ""}`
+      ? `<img src="${escapeAttr(_driveImageUrl(pics[0]))}" onclick="window._viewImg(${_pcJs(pics[0])},${_pcJs(it.name || "")})" title="กดดูรูปใหญ่ · 点看大图" style="width:38px;height:38px;object-fit:cover;border-radius:6px;border:1px solid var(--border);cursor:pointer;" onerror="this.style.display='none'" />${pics.length > 1 ? `<small style="color:var(--text-muted);"> +${pics.length - 1}</small>` : ""}`
       : `<span style="color:var(--text-muted);">—</span>`;
     // 🏷 มาจากไหน — เหตุผล + SO ต้นทาง + ลูกค้าเดิม (อ่านจากรายการรับเข้าล่าสุด ไม่ได้เก็บซ้ำ)
     const src = r.lin
@@ -5967,11 +5967,16 @@ function _ccApplyModalLock() {
     note.innerHTML = `🔒 หน้านี้ดูอย่างเดียว — <b>ผู้ติดต่อ</b> แก้ได้ที่ปุ่ม「👥 เปิดสมุดผู้ติดต่อ」ข้างล่าง · 本页只读，联系人请到「联系簿」改`;
   }
 }
+// 🔒 只放行 http(s) 链接; 其它(如 javascript:)返回 "" — 存库的链接会在别人的浏览器里打开 · อนุญาตเฉพาะลิงก์ http(s)
+function _webLink(u) {
+  const s = String(u || "").trim();
+  return /^https?:\/\//i.test(s) ? s : "";
+}
 // 📄 客户放单规则文件(PDF) — 显示链接/有无/清除
 function _renderCustBillDoc() {
   const u = ($("c-bill-doc-url")?.value || "").trim();
   const link = $("c-billdoc-link"), have = $("c-billdoc-have"), clr = $("btn-c-billdoc-clear");
-  if (link) { if (u) { link.href = u; link.style.display = ""; } else { link.style.display = "none"; } }
+  if (link) { if (_webLink(u)) { link.href = _webLink(u); link.style.display = ""; } else { link.style.display = "none"; } }
   if (have) have.textContent = u ? "✓ มีไฟล์แล้ว · 有文件" : "— ยังไม่มีไฟล์ · 无";
   if (clr) clr.style.display = u ? "" : "none";
 }
@@ -7428,6 +7433,7 @@ async function _renderLoginStats() {
     const users = snap.exists() ? (snap.data().users || {}) : {};
     const rows = Object.values(users).sort((a, b) => (b.loads || 0) - (a.loads || 0));
     if (!rows.length) { box.innerHTML = `<div style="color:var(--text-muted);font-size:12px;">ยังไม่มีข้อมูลวันนี้ · 这天暂无数据(v5.173 后才开始记录)</div>`; return; }
+    rows.forEach(r => { r.loads = Number(r.loads) || 0; r.reloads = Number(r.reloads) || 0; });   // 只当数字用, 不当 HTML
     const totLoads = rows.reduce((s, r) => s + (r.loads || 0), 0);
     const totReloads = rows.reduce((s, r) => s + (r.reloads || 0), 0);
     box.innerHTML = `<div style="font-size:12px;margin-bottom:6px;">📅 ${day} · เปิดรวม·总打开 <b>${totLoads}</b> ครั้ง · รีเฟรช F5·刷新 <b>${totReloads}</b></div>
@@ -7618,7 +7624,7 @@ function renderSupport() {
     const open = (t.status || "open") === "open";
     const _img = t.imageData || t.imageUrl || "";
     const _isData = _img.startsWith("data:");
-    const _imgClick = _isData ? `window._viewImg&&window._viewImg(this.src,'รูปแจ้งปัญหา · 报障截图')` : `window._viewImg&&window._viewImg('${_permEsc(_img)}','รูปแจ้งปัญหา · 报障截图')`;
+    const _imgClick = _isData ? `window._viewImg&&window._viewImg(this.src,'รูปแจ้งปัญหา · 报障截图')` : `window._viewImg&&window._viewImg(${_pcJs(_img)},'รูปแจ้งปัญหา · 报障截图')`;
     const imgBlock = _img ? `<div style="margin-top:8px;"><img src="${_isData ? _img : _permEsc(_driveThumb(_img, 340))}" onclick="${_imgClick}" title="กดดูเต็มจอ · 点击看大图" style="max-width:340px;max-height:240px;border-radius:8px;border:1px solid var(--border);cursor:zoom-in;" alt="report" onerror="this.style.display='none'" /></div>` : "";
     const copyBtn = canH ? `<button onclick="window._supCopy('${t.id}')" style="font-size:12px;padding:5px 9px;border:1px solid #fbbf24;background:#fffbeb;color:#92400e;border-radius:6px;cursor:pointer;font-weight:700;">📋 คัดลอกให้โปรแกรมเมอร์·复制给程序员</button>` : "";
     const actions = (canH && open) ? `
@@ -7946,7 +7952,7 @@ function _opsViewRenderList() {
         <span style="font-size:11px;color:#94a3b8;margin-left:auto;">📅 แจ้ง·报告 ${_dt(t.createdAt)}</span>
       </div>
       <div style="font-size:13px;color:#0f172a;white-space:pre-wrap;">${escapeHTML(t.message || "")}</div>
-      ${img ? `<img src="${escapeAttr(img)}" onerror="this.style.display='none'" style="margin-top:6px;max-width:220px;max-height:160px;border-radius:8px;border:1px solid var(--border);cursor:pointer;" onclick="window._viewImg&&window._viewImg('${escapeAttr(img)}','ปัญหา·问题图')" />` : ""}
+      ${img ? `<img src="${escapeAttr(img)}" onerror="this.style.display='none'" style="margin-top:6px;max-width:220px;max-height:160px;border-radius:8px;border:1px solid var(--border);cursor:pointer;" onclick="window._viewImg&&window._viewImg(${_pcJs(img)},'ปัญหา·问题图')" />` : ""}
       ${done && t.opsDoneAt ? `<div style="margin-top:5px;padding:6px 9px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:7px;"><div style="font-size:11px;color:#16a34a;font-weight:700;">✅ จัดการเมื่อ·处理于 ${_dt(t.opsDoneAt)}${t.opsDoneBy ? " · " + escapeHTML(t.opsDoneBy) : ""}</div>${t.opsSolution ? `<div style="font-size:12px;color:#166534;margin-top:2px;">💡 วิธีแก้·解决方式: ${escapeHTML(t.opsSolution)}</div>` : ""}</div>` : ""}
       ${_opsCanResolve() ? (
         _opsSolvingId === t.id
@@ -9132,6 +9138,7 @@ document.addEventListener("click", e => {
 $("btn-view-design")?.addEventListener("click", () => {
   const u = ($("f-design-url")?.value || "").trim();
   if (!u) { toast("ยังไม่มีลิงก์แบบ · 还没有设计稿链接", "error"); return; }
+  if (!_webLink(u)) { toast("ลิงก์ไม่ถูกต้อง ต้องขึ้นต้นด้วย http:// หรือ https:// · 链接无效，须以 http(s):// 开头", "error"); return; }
   const wrap = $("design-preview-wrap"), frame = $("design-preview-frame");
   const prev = drivePreviewUrl(u);
   if (prev && wrap && frame) {
@@ -16519,7 +16526,7 @@ function _jumpScrollHighlight(target) {
 }
 // ⤳ 快捷键: 生产单(开PDF弹窗) / 设计稿(开设计图链接)
 window._jumpProdSheet = () => { if (!editingId) { toast("บันทึกงานก่อน · 请先保存工单后再看生产单", "info"); return; } try { window._prodSheet(editingId); } catch (e) {} };
-window._jumpDesign = () => { const u = ($("f-design-url")?.value || "").trim(); if (!u) { toast("ยังไม่มีแบบ/ดีไซน์ · 还没有设计稿(在下方设计图栏填链接)", "info"); return; } window.open(u, "_blank", "noopener"); };
+window._jumpDesign = () => { const u = ($("f-design-url")?.value || "").trim(); if (!u) { toast("ยังไม่มีแบบ/ดีไซน์ · 还没有设计稿(在下方设计图栏填链接)", "info"); return; } if (!_webLink(u)) { toast("ลิงก์ไม่ถูกต้อง ต้องขึ้นต้นด้วย http:// หรือ https:// · 链接无效，须以 http(s):// 开头", "error"); return; } window.open(u, "_blank", "noopener"); };
 // ⤳ 通用跳转 (下拉「主题选择」用): 特殊动作 __xxx / 阶段 __iv 等 / 其余=CSS选择器滚过去
 window._jumpTo = (sel) => {
   if (!sel) return;
@@ -18589,6 +18596,7 @@ window._mtgDesign = (id) => {
   const p = projects.find(x => x.id === id); if (!p) return;
   const u = (p.designDraftUrl || "").trim();
   if (!u) { toast("งานนี้ยังไม่มีแบบ/ดีไซน์ · 此单还没有设计稿", "info"); return; }
+  if (!_webLink(u)) { toast("ลิงก์ไม่ถูกต้อง ต้องขึ้นต้นด้วย http:// หรือ https:// · 链接无效，须以 http(s):// 开头", "error"); return; }
   window.open(u, "_blank", "noopener");
 };
 // 🏭📝📌 ประเภทงานในห้องประชุม (รันงาน/อัพเดต/อื่นๆ) — ค่าเริ่มต้น run · 会议单类型(默认跑单)
@@ -18661,7 +18669,7 @@ function _renderMeetingTeamsModal() {
         <input value="${escapeAttr(t.name || "")}" oninput="window._mtgTeamRename(${i}, this.value)" placeholder="ชื่อทีม · 队名 (เช่น ไอซ+อ้อมใจ)" style="flex:1;font-size:13px;font-weight:700;padding:6px 9px;border:1px solid #cbd5e1;border-radius:7px;" />
         <button type="button" onclick="window._mtgTeamDel(${i})" style="font-size:12px;padding:5px 10px;border:1px solid #fca5a5;background:#fef2f2;color:#b91c1c;border-radius:7px;cursor:pointer;white-space:nowrap;">🗑 ลบทีม</button>
       </div>
-      <div style="display:flex;flex-wrap:wrap;gap:6px;">${cands.length ? cands.map(nm => { const on = (t.members || []).includes(nm); const nmJs = escapeAttr(nm).replace(/'/g, "\\'"); return `<label style="display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:3px 9px;border-radius:20px;cursor:pointer;border:1px solid ${on ? "#a78bfa" : "#e2e8f0"};background:${on ? "#f0e9fc" : "#fff"};color:${on ? "#5b21b6" : "#475569"};"><input type="checkbox" ${on ? "checked" : ""} onchange="window._mtgTeamToggleMember(${i}, '${nmJs}')" style="width:14px;height:14px;" />${escapeHTML(nm)}</label>`; }).join("") : `<span style="font-size:12px;color:#94a3b8;">— ยังไม่มีรายชื่อ · 暂无名单 —</span>`}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">${cands.length ? cands.map(nm => { const on = (t.members || []).includes(nm); return `<label style="display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:3px 9px;border-radius:20px;cursor:pointer;border:1px solid ${on ? "#a78bfa" : "#e2e8f0"};background:${on ? "#f0e9fc" : "#fff"};color:${on ? "#5b21b6" : "#475569"};"><input type="checkbox" ${on ? "checked" : ""} onchange="window._mtgTeamToggleMember(${i}, ${_pcJs(nm)})" style="width:14px;height:14px;" />${escapeHTML(nm)}</label>`; }).join("") : `<span style="font-size:12px;color:#94a3b8;">— ยังไม่มีรายชื่อ · 暂无名单 —</span>`}</div>
     </div>`).join("")}
     <button type="button" onclick="window._mtgTeamAdd()" style="font-size:13px;font-weight:700;padding:8px 14px;border:1px dashed #a78bfa;background:#faf5ff;color:#7c3aed;border-radius:9px;cursor:pointer;margin-bottom:14px;">➕ เพิ่มทีม · 加团队</button>
     <div style="display:flex;gap:9px;justify-content:flex-end;border-top:1px solid #eee;padding-top:12px;">
@@ -19391,7 +19399,7 @@ window._fileViewIcon = (p, field, icon, title) => {
   const u = String((_FILE_URL[field] ? _FILE_URL[field](p) : "") || "").trim();
   const have = !!(p.fileHave && p.fileHave[field]);
   const canEd = (typeof permCan === "function" && permCan("edit")) || (typeof permIsAdmin === "function" && permIsAdmin());
-  if (u) return `<span onclick="event.stopPropagation();window._viewImg('${escapeAttr(u)}','${escapeAttr(title)}')" title="${escapeAttr(title)} — คลิกดู·点看" style="color:#16a34a;font-weight:700;cursor:pointer;">${icon}✅</span>`;
+  if (u) return `<span onclick="event.stopPropagation();window._viewImg(${_pcJs(u)},${_pcJs(title)})" title="${escapeAttr(title)} — คลิกดู·点看" style="color:#16a34a;font-weight:700;cursor:pointer;">${icon}✅</span>`;
   if (have) return `<span ${canEd ? `onclick="event.stopPropagation();window._fileHaveToggle('${p.id}','${field}')"` : ""} title="${escapeAttr(title)} — มี(ไม่ได้อัป)${canEd ? " กดเอาออก" : ""} · 已标记有(没上传)${canEd ? ",点取消" : ""}" style="color:#16a34a;font-weight:700;${canEd ? "cursor:pointer;" : ""}">${icon}✓</span>`;
   return `<span ${canEd ? `onclick="event.stopPropagation();window._fileHaveToggle('${p.id}','${field}')"` : ""} title="${escapeAttr(title)} — ยังไม่มี${canEd ? " (กด=ติ๊กว่ามี ไม่ต้องอัป)" : ""} · 未传${canEd ? "(点=标记有)" : ""}" style="opacity:.35;${canEd ? "cursor:pointer;" : ""}">${icon}</span>`;
 };
@@ -23671,7 +23679,7 @@ window._svcPhotoManage = (id) => {
   ov.style.cssText = "position:fixed;inset:0;background:rgba(15,23,42,.72);z-index:100000;display:flex;flex-direction:column;padding:16px;";
   const cards = arr.length
     ? arr.map((u, i) => `<div style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;">
-        <div style="background:#0f172a;height:150px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;" onclick="window._viewImg('${escapeAttr(u)}','รูปที่ ${i + 1} · 第${i + 1}张')">
+        <div style="background:#0f172a;height:150px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;" onclick="window._viewImg(${_pcJs(u)},'รูปที่ ${i + 1} · 第${i + 1}张')">
           <span style="position:absolute;color:#94a3b8;font-size:12px;z-index:0;">📄 กดเปิดดู · 点看</span>
           <img src="${escapeAttr(_driveImageUrl(u))}" style="max-width:100%;max-height:150px;object-fit:contain;position:relative;z-index:1;" onerror="this.style.display='none';" />
         </div>
@@ -23939,7 +23947,7 @@ function _svcCardBody(items, mode, doneItems) {
       const _hit = !_fkw || _hay.toLowerCase().includes(_fkw);
       const photos = Array.isArray(p.servicePhotos) ? p.servicePhotos : [];
       const qtNo = p.stages?.QT?.docNumber || "";
-      const _pc = `${photos.slice(0, 3).map(u => `<img src="${escapeAttr(_driveImageUrl(u))}" onclick="event.stopPropagation();window._viewImg('${escapeAttr(u)}','รูป·图片')" style="width:24px;height:24px;object-fit:cover;border-radius:4px;border:1px solid #ddd;cursor:pointer;margin-right:2px;vertical-align:middle;" onerror="this.style.display='none'"/>`).join("")}${photos.length ? `<button onclick="event.stopPropagation();window._svcPhotoManage('${p.id}')" title="ดูรูปทั้งหมด · 看全部图" style="font-size:10px;font-weight:700;padding:2px 6px;border:1px solid #86efac;background:#f0fdf4;color:#16a34a;border-radius:5px;cursor:pointer;">🖼 ${photos.length}</button>` : `<span style="color:#cbd5e1;">—</span>`}`;
+      const _pc = `${photos.slice(0, 3).map(u => `<img src="${escapeAttr(_driveImageUrl(u))}" onclick="event.stopPropagation();window._viewImg(${_pcJs(u)},'รูป·图片')" style="width:24px;height:24px;object-fit:cover;border-radius:4px;border:1px solid #ddd;cursor:pointer;margin-right:2px;vertical-align:middle;" onerror="this.style.display='none'"/>`).join("")}${photos.length ? `<button onclick="event.stopPropagation();window._svcPhotoManage('${p.id}')" title="ดูรูปทั้งหมด · 看全部图" style="font-size:10px;font-weight:700;padding:2px 6px;border:1px solid #86efac;background:#f0fdf4;color:#16a34a;border-radius:5px;cursor:pointer;">🖼 ${photos.length}</button>` : `<span style="color:#cbd5e1;">—</span>`}`;
       // ↩ ปลดได้เฉพาะใบที่ปิดด้วยปุ่มของการ์ดนี้ · 只有本卡关的单能撤销
       const _undo = isStock
         ? (canEd ? `<button onclick="event.stopPropagation();window._stkBack('${p.id}')" title="拿回库存 清掉拿去用日期 · กลับเข้าสต๊อก" style="font-size:10.5px;font-weight:700;padding:3px 8px;border:1px solid #86efac;background:#f0fdf4;color:#166534;border-radius:5px;cursor:pointer;white-space:nowrap;">↩ กลับเข้าสต๊อก·回到库存</button>` : `<span style="font-size:10.5px;color:#94a3b8;">${escapeHTML(String(p.closeStatus || "").slice(0, 14)) || "—"}</span>`)
@@ -23990,7 +23998,7 @@ function _svcCardBody(items, mode, doneItems) {
           : (canEd ? `<input type="date" value="${escapeAttr(usedD)}" title="填了=申请拿去用, 要Paul/老板批准才出库·กรอก=ขอใช้ รออนุมัติ" onchange="event.stopPropagation();window._stkUse('${p.id}',this)" onblur="event.stopPropagation();window._stkUse('${p.id}',this)" onclick="event.stopPropagation();" style="font-size:11px;padding:2px 4px;border:1px solid #fcd34d;border-radius:5px;width:120px;background:#fffbeb;" />` : (usedD || "—")))
       : escapeHTML(String(p.branch || "").slice(0, 18));
     // 🖼 ป้ายจำนวนรูปกดได้ → เปิดกล่องจัดการ (ดูครบทุกรูป + เอารูปที่แนบผิดออก) — เจ้าของสั่ง 2026-08-04
-    const photoCell = `${photos.slice(0, 3).map(u => `<img src="${escapeAttr(_driveImageUrl(u))}" onclick="event.stopPropagation();window._viewImg('${escapeAttr(u)}','รูป·图片')" style="width:24px;height:24px;object-fit:cover;border-radius:4px;border:1px solid #ddd;cursor:pointer;margin-right:2px;vertical-align:middle;" onerror="this.style.display='none'"/>`).join("")}${photos.length ? `<button onclick="event.stopPropagation();window._svcPhotoManage('${p.id}')" title="ดูรูปทั้งหมด / เอารูปที่ผิดออก · 看全部图·移除错图" style="font-size:10px;font-weight:700;padding:2px 6px;border:1px solid #86efac;background:#f0fdf4;color:#16a34a;border-radius:5px;cursor:pointer;margin-right:3px;">🖼 ${photos.length}</button>` : ""}${canEd ? `<button onclick="event.stopPropagation();window._svcAddPhoto('${p.id}')" title="เพิ่มรูป เลือกหลายรูปพร้อมกันได้ · 加图,可多选" style="font-size:10px;padding:2px 6px;border:1px solid #7dd3fc;background:#f0f9ff;color:#0369a1;border-radius:5px;cursor:pointer;">📤</button>` : ""}`;
+    const photoCell = `${photos.slice(0, 3).map(u => `<img src="${escapeAttr(_driveImageUrl(u))}" onclick="event.stopPropagation();window._viewImg(${_pcJs(u)},'รูป·图片')" style="width:24px;height:24px;object-fit:cover;border-radius:4px;border:1px solid #ddd;cursor:pointer;margin-right:2px;vertical-align:middle;" onerror="this.style.display='none'"/>`).join("")}${photos.length ? `<button onclick="event.stopPropagation();window._svcPhotoManage('${p.id}')" title="ดูรูปทั้งหมด / เอารูปที่ผิดออก · 看全部图·移除错图" style="font-size:10px;font-weight:700;padding:2px 6px;border:1px solid #86efac;background:#f0fdf4;color:#16a34a;border-radius:5px;cursor:pointer;margin-right:3px;">🖼 ${photos.length}</button>` : ""}${canEd ? `<button onclick="event.stopPropagation();window._svcAddPhoto('${p.id}')" title="เพิ่มรูป เลือกหลายรูปพร้อมกันได้ · 加图,可多选" style="font-size:10px;padding:2px 6px;border:1px solid #7dd3fc;background:#f0f9ff;color:#0369a1;border-radius:5px;cursor:pointer;">📤</button>` : ""}`;
     const serviceGateBlock = _svcGateBlock(p);
     const canCompleteService = !serviceGateBlock;
     const doneCell = canEd

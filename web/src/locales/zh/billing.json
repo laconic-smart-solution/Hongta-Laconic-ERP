@@ -624,6 +624,7 @@
     "file_ph": "粘贴文件链接",
     "remove_file": "删除",
     "release_ok": "已放行生产",
+    "install_done": "✅ 已装好",
     "release_fail": "放行失败",
     "no_product": "产品库为空",
     "shot_ok": "已上传生产板",

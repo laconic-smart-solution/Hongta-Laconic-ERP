@@ -244,7 +244,12 @@ export function JobModal() {
                     stageCode={source?.currentStage ?? "QT"}
                   />
                 ) : null}
-                <JobInfoForm expanded={sectionsOpen} sectionPrefs={sectionPrefs} />
+                <JobInfoForm
+                  key={openJobId}
+                  tracker={source?.tracker}
+                  expanded={sectionsOpen}
+                  sectionPrefs={sectionPrefs}
+                />
               </form>
             </FormProvider>
           )}

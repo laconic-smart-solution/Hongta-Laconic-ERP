@@ -3,21 +3,23 @@ import { useFormContext } from "react-hook-form";
 import { toast } from "sonner";
 
 import type { JobFormValues } from "@/features/jobs/job-form-schema";
+import { paidWithWht, type TrackerPayment, type TrackerStatus } from "@/util/tracker-job";
 
-interface PaymentRow {
+interface PaymentRow extends TrackerPayment {
   id: string;
-  date: string;
-  received: number;
-  wht3: boolean;
-  wht: number;
-  fee: number;
-  reNo: string;
-  whtNo: string;
+}
+
+interface JobStagesSectionProps {
+  tracker?: TrackerStatus;
+}
+
+function newRowId() {
+  return `p_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
 }
 
 function emptyPaymentRow(): PaymentRow {
   return {
-    id: `p_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+    id: newRowId(),
     date: "",
     received: 0,
     wht3: false,
@@ -29,7 +31,7 @@ function emptyPaymentRow(): PaymentRow {
 }
 
 /** Testing `📑 รายละเอียดแต่ละขั้นตอน 各阶段详情`: Accounting accept, AI deposit, IV, BI, and RE payment table. */
-export function JobStagesSection() {
+export function JobStagesSection({ tracker }: JobStagesSectionProps) {
   const { register, setValue, watch } = useFormContext<JobFormValues>();
 
   const amount = Number(watch("amount")) || 0;
@@ -46,9 +48,11 @@ export function JobStagesSection() {
   const rePaid = Number(watch("rePaid")) || 0;
   const reDate = watch("reDate");
 
-  const [acctAccepted, setAcctAccepted] = useState(false);
-  const [biDueDate, setBiDueDate] = useState("");
-  const [payments, setPayments] = useState<PaymentRow[]>(() => [emptyPaymentRow()]);
+  const [acctAccepted, setAcctAccepted] = useState(tracker?.accepted ?? false);
+  const [biDueDate, setBiDueDate] = useState(tracker?.biDueDate ?? "");
+  const [payments, setPayments] = useState<PaymentRow[]>(() =>
+    tracker?.payments.length ? tracker.payments.map((row) => ({ ...row, id: newRowId() })) : [emptyPaymentRow()],
+  );
 
   useEffect(() => {
     if (rePaid > 0 && payments.length === 1 && !payments[0].received && !payments[0].reNo) {
@@ -56,9 +60,11 @@ export function JobStagesSection() {
     }
   }, [rePaid, reDate, reNo, payments]);
 
-  const totalPaid = payments.reduce((sum, r) => sum + (Number(r.received) || 0) + (Number(r.wht) || 0) + (Number(r.fee) || 0), 0);
   const reTarget = reAmount || Math.max(0, amount - aiAmount);
-  const remaining = Math.max(0, reTarget - totalPaid);
+  const totalReceived = payments.reduce((sum, r) => sum + (Number(r.received) || 0), 0);
+  const totalWht = payments.reduce((sum, r) => sum + (Number(r.wht) || 0), 0);
+  const totalPaid = Math.round(paidWithWht(totalReceived, totalWht, reTarget) * 100) / 100;
+  const remaining = Math.max(0, Math.round((reTarget - totalPaid) * 100) / 100);
 
   const preVat = (incl: number) => Math.round((incl / 1.07) * 100) / 100;
   const vatOf = (incl: number) => Math.round((incl - preVat(incl)) * 100) / 100;
@@ -334,7 +340,7 @@ export function JobStagesSection() {
               </thead>
               <tbody>
                 {payments.map((row, idx) => {
-                  const net = (Number(row.received) || 0) - (Number(row.fee) || 0);
+                  const net = Math.round(Math.max(0, (Number(row.received) || 0) - (Number(row.wht) || 0) - (Number(row.fee) || 0)) * 100) / 100;
                   return (
                     <tr key={row.id} className="border-t border-border">
                       <td className="p-1.5 font-bold">{idx + 1}</td>

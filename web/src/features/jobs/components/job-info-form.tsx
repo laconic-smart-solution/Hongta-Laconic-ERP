@@ -32,10 +32,12 @@ import { useStaffUsers } from "@/shared/queries/staff-user.query";
 import { getAllSalespeople } from "@/features/billing/legacy/views.legacy";
 import { useUiStore } from "@/shared/stores/ui-store";
 import { formatBaht } from "@/util/money";
+import type { TrackerStatus } from "@/util/tracker-job";
 
 interface JobInfoFormProps {
   expanded: boolean;
   sectionPrefs: JobSectionPrefs;
+  tracker?: TrackerStatus;
 }
 
 function FoldHeader({
@@ -71,7 +73,7 @@ function FoldHeader({
   );
 }
 
-export function JobInfoForm({ expanded, sectionPrefs }: JobInfoFormProps) {
+export function JobInfoForm({ expanded, sectionPrefs, tracker }: JobInfoFormProps) {
   const { t } = useTranslation("billing");
   const navigate = useNavigate();
   const closeJob = useUiStore((state) => state.closeJob);
@@ -87,7 +89,7 @@ export function JobInfoForm({ expanded, sectionPrefs }: JobInfoFormProps) {
   const [docReqType, setDocReqType] = useState("");
   const [srDesc, setSrDesc] = useState("");
   const [srAmt, setSrAmt] = useState(0);
-  const [prodReleased, setProdReleased] = useState(false);
+  const [prodReleased, setProdReleased] = useState(tracker?.released ?? false);
 
   const [foldOpen, setFoldOpen] = useState<Record<JobSectionKey, boolean>>({
     qt: true,
@@ -427,7 +429,7 @@ export function JobInfoForm({ expanded, sectionPrefs }: JobInfoFormProps) {
         <div className="mb-2.5">
           <JobVariations />
           <JobSoVariation />
-          <JobInstallRounds />
+          <JobInstallRounds tracker={tracker} />
         </div>
 
         {/* 📄 SO + ปล่อยงาน */}
@@ -638,7 +640,7 @@ export function JobInfoForm({ expanded, sectionPrefs }: JobInfoFormProps) {
         <div>
           <FoldHeader groupKey="stages" isOpen={foldOpen.stages} onToggle={() => toggleFold("stages")} />
           <div className={foldOpen.stages ? "" : "fold-hidden"}>
-            <JobStagesSection />
+            <JobStagesSection tracker={tracker} />
           </div>
         </div>
       ) : null}

@@ -5969,8 +5969,9 @@ function _ccApplyModalLock() {
 }
 // 🔒 只放行 http(s) 链接; 其它(如 javascript:)返回 "" — 存库的链接会在别人的浏览器里打开 · อนุญาตเฉพาะลิงก์ http(s)
 function _webLink(u) {
-  const s = String(u || "").trim();
-  return /^https?:\/\//i.test(s) ? s : "";
+  const m = String(u || "").trim().match(/^http(s?):\/\/(.+)$/i);
+  if (!m) return "";
+  return m[1] ? "https://" + m[2] : "http://" + m[2];
 }
 // 📄 客户放单规则文件(PDF) — 显示链接/有无/清除
 function _renderCustBillDoc() {

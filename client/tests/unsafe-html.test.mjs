@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import { escapeHTML, escapeAttr } from '../shared/utils.js';
 import { _pcJs, _permEsc } from '../shared/text.js';
+import { drivePreviewUrl } from '../shared/ui.js';
 
 const source = fs.readFileSync(new URL('../app.js', import.meta.url), 'utf8').replaceAll('\r\n', '\n');
 const block = (start) => {
@@ -18,7 +19,7 @@ const opened = [];
 const context = vm.createContext({
   $: (id) => (nodes[id] ??= { style: {}, value: '', addEventListener(type, fn) { this[type] = fn; } }),
   escapeHTML, escapeAttr, _pcJs, _permEsc, toast() {}, projects: [], db: {},
-  drivePreviewUrl: (u) => (u.includes('drive.google.com') ? 'https://drive.google.com/file/d/x/preview' : ''),
+  drivePreviewUrl,
   window: { open: (url) => opened.push(url) },
 });
 if (source.includes('function _webLink(')) vm.runInContext(block('function _webLink('), context);
@@ -36,6 +37,8 @@ nodes['c-bill-doc-url'].value = GOOD_LINK;
 context._renderCustBillDoc();
 assert.equal(nodes['c-billdoc-link'].href, GOOD_LINK);
 assert.equal(nodes['c-billdoc-link'].style.display, '');
+assert.equal(context._webLink(' HTTP://example.com/a?b=1#c '), 'http://example.com/a?b=1#c');
+assert.equal(context._webLink(undefined), '');
 
 // Design links: the button in the job form, the jump button and the meeting page
 vm.runInContext(block('$("btn-view-design")?.addEventListener(') + ');', context);

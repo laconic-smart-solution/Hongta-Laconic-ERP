@@ -208,7 +208,7 @@ export async function _prodSheet(id) {
     design ? "📐 แบบ/ดีไซน์·设计稿: " + design : "",
     mapUrl ? "📍 แผนที่·地图: " + mapUrl : "📍 แผนที่·地图: — ไม่มีพิกัด·没有定位 —"
   ].filter(Boolean).join("\n");
-  const _fwdEnc = encodeURIComponent(fwdText);
+  const _fwdEnc = encodeURIComponent(fwdText).replace(/'/g, "%27");   // ' 不转会截断下面 onclick 的字符串
   const logoUrl = new URL("LOGO.jpg", window.location.href).href;
   const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(docNo)} 生产单</title>
   <style>

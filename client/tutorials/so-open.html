@@ -1,0 +1,229 @@
+<!doctype html><html lang="th"><head><meta charset="utf8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>เปิด SO · 开SO销售单</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Sans+Thai:wght@400;600;700&display=swap');
+:root{
+  --brand:#c0392b; --brand-soft:#fbeae7; --ink:#242021; --muted:#6f6763; --ground:#f7f3f1;
+  --card:#ffffff; --line:#e8e1dd; --green:#15803d; --green-soft:#eafaf0; --amber:#b45309; --amber-soft:#fdf4e6;
+  --blue:#1d4ed8; --blue-soft:#eef2ff; --qt:#f2fbf5; --qt-line:#bbe6cb; --red:#b91c1c; --red-soft:#fdecec;
+  --ex:#c2680a; --ex-soft:#fdf0e1;
+}
+:root:not([data-theme="light"]){@media (prefers-color-scheme:dark){
+  --brand:#f0776a; --brand-soft:#3a201d; --ink:#eee7e3; --muted:#a99f99; --ground:#191615;
+  --card:#231f1e; --line:#3a3432; --green:#4ade80; --green-soft:#17281c; --amber:#f0b866; --amber-soft:#2c2213;
+  --blue:#93b4ff; --blue-soft:#1c2233; --qt:#16241b; --qt-line:#2f4a37; --red:#f0776a; --red-soft:#2c1817;
+  --ex:#f0a861; --ex-soft:#2c1f10;
+}}
+:root[data-theme="dark"]{
+  --brand:#f0776a; --brand-soft:#3a201d; --ink:#eee7e3; --muted:#a99f99; --ground:#191615;
+  --card:#231f1e; --line:#3a3432; --green:#4ade80; --green-soft:#17281c; --amber:#f0b866; --amber-soft:#2c2213;
+  --blue:#93b4ff; --blue-soft:#1c2233; --qt:#16241b; --qt-line:#2f4a37; --red:#f0776a; --red-soft:#2c1817;
+  --ex:#f0a861; --ex-soft:#2c1f10;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font-family:"Noto Sans Thai","Noto Sans SC",system-ui,sans-serif;line-height:1.6;}
+.wrap{width:100%;max-width:860px;margin:0 auto;padding:26px 16px 60px;}
+.wrap>*{width:100%;max-width:100%;}
+.crumb{font-size:12.5px;color:var(--muted);letter-spacing:.03em;margin-bottom:6px;}
+h1{font-size:28px;font-weight:900;margin:2px 0 6px;letter-spacing:-.01em;text-wrap:balance;}
+h1 .en{font-size:15px;font-weight:700;color:var(--brand);}
+.sub{font-size:15px;color:var(--ink);font-weight:600;margin-bottom:18px;}
+.sub b{color:var(--ink);}
+.sub .th{display:block;color:var(--muted);font-size:12.5px;font-weight:400;margin-top:3px;}
+.meta{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:8px;}
+.chip{font-size:12px;font-weight:700;padding:6px 12px;border-radius:20px;background:var(--card);border:1px solid var(--line);}
+.chip.who{color:var(--brand);border-color:var(--brand);}
+.flow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:18px 0 4px;}
+.flow .f{flex:1 1 150px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:11px 13px;}
+.flow .f .k{font-size:12px;font-weight:800;color:var(--muted);}
+.flow .f .v{font-size:13.5px;font-weight:800;margin-top:2px;}
+.flow .f.a{border-color:var(--ex);} .flow .f.a .k{color:var(--ex);}
+.flow .f.b{border-color:var(--brand);} .flow .f.b .k{color:var(--brand);}
+.flow .arw{align-self:center;color:var(--muted);font-size:17px;font-weight:900;}
+@media(max-width:620px){.flow .arw{display:none;} .flow .f{flex-basis:100%;}}
+.sec{margin:34px 0 0;}
+.sec-h{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:900;margin:0 0 3px;letter-spacing:-.01em;}
+.sec-h .tag{display:inline-flex;align-items:center;justify-content:center;width:31px;height:31px;border-radius:9px;color:#fff;font-size:17px;font-weight:900;flex:none;}
+.sec-h .en{font-size:13px;font-weight:700;}
+.sec.A .sec-h .tag{background:var(--ex);} .sec.A .sec-h .en{color:var(--ex);}
+.sec.B .sec-h .tag{background:var(--brand);} .sec.B .sec-h .en{color:var(--brand);}
+.sec-sub{font-size:14px;color:var(--ink);font-weight:600;margin:0 0 6px 42px;}
+.sec-sub .zh{display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:2px;}
+@media(max-width:560px){.sec-sub{margin-left:0;}}
+.step{width:100%;max-width:100%;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px 16px;margin-top:14px;box-shadow:0 1px 3px rgba(0,0,0,.04);}
+.step-h{display:flex;align-items:flex-start;gap:11px;margin-bottom:4px;}
+.step-n{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 6px;border-radius:8px;color:#fff;font-size:13px;font-weight:900;flex:none;}
+.A .step-n{background:var(--ex);} .B .step-n{background:var(--brand);}
+.step-t{font-size:15.5px;font-weight:800;line-height:1.35;}
+.step-t .th{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:1px;}
+.cap{font-size:14px;color:var(--ink);font-weight:500;margin:4px 0 11px 39px;line-height:1.72;}
+.cap .th{display:block;color:var(--muted);font-weight:400;font-size:12px;margin-top:2px;}
+.cap b{color:var(--brand);}
+.cap .hl{background:var(--amber-soft);color:var(--amber);font-weight:700;border-radius:4px;padding:0 5px;}
+@media(max-width:560px){.cap{margin-left:0;}}
+.shots{width:100%;max-width:100%;min-width:0;display:flex;flex-wrap:wrap;gap:10px;}
+.shot{flex:1 1 100%;min-width:0;max-width:100%;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.06);}
+.shot.sm{flex:1 1 180px;max-width:300px;}
+.shot .bar{height:19px;background:linear-gradient(var(--ground),var(--card));border-bottom:1px solid var(--line);display:flex;align-items:center;gap:4px;padding:0 9px;}
+.shot .bar i{width:7px;height:7px;border-radius:50%;background:var(--line);display:block;}
+.shot img{width:100%;display:block;}
+.scap{font-size:11px;color:var(--muted);text-align:center;padding:5px 8px 7px;font-weight:600;}
+.savewarn{display:flex;gap:12px;align-items:flex-start;background:var(--red-soft);border:1.6px solid var(--red);border-radius:12px;padding:14px 16px;margin-top:16px;}
+.savewarn .ic{font-size:22px;flex:none;}
+.savewarn .t{font-size:14.5px;font-weight:800;color:var(--red);}
+.savewarn .th{display:block;color:var(--muted);font-size:12.5px;font-weight:400;margin-top:3px;}
+.tip{background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:8px;padding:13px 15px;font-size:14px;margin-top:22px;font-weight:500;}
+.tip b{color:var(--amber);}
+.tip .th{display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:5px;}
+.next{background:var(--card);border:1px dashed var(--brand);border-radius:12px;padding:13px 16px;margin-top:18px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:10px;}
+.next .arw{color:var(--brand);font-size:20px;flex:none;}
+.next .th{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:2px;}
+.hr{height:1px;background:var(--line);margin:30px 0 16px;border:0;}
+.foot{font-size:12px;color:var(--muted);text-align:center;line-height:1.7;}
+.sec.C .sec-h .tag{background:var(--blue);} .sec.C .sec-h .en{color:var(--blue);}
+.C .step-n{background:var(--blue);}
+.shotph{border:2px dashed var(--blue);border-radius:10px;padding:24px 16px;text-align:center;color:var(--blue);font-weight:800;font-size:13px;background:var(--blue-soft);margin-top:6px;}
+.shotph span{display:block;color:var(--muted);font-weight:600;font-size:11.5px;margin-top:5px;line-height:1.5;}
+.gate{display:flex;gap:12px;align-items:flex-start;background:var(--green-soft);border:1.6px solid var(--green);border-radius:12px;padding:14px 16px;margin-top:16px;}
+.gate .ic{font-size:22px;flex:none;}
+.gate .t{font-size:14.5px;font-weight:800;color:var(--green);}
+.gate .th{display:block;color:var(--muted);font-size:12.5px;font-weight:400;margin-top:3px;}
+
+.tutorial-shot{margin:16px 0;padding:12px;border:1px solid #cbd5e1;border-radius:12px;background:#fff}.tutorial-shot img{display:block;width:100%;height:auto}.tutorial-shot figcaption{font-size:12px;color:#64748b;margin-top:8px}
+</style>
+</head><body>
+
+<div class="wrap">
+  <div class="crumb">คู่มือการใช้งาน HONGTA · 使用手册 &nbsp;|&nbsp; QT → <b style="color:var(--brand)">SO</b> → ติดตั้ง → IV → RE</div>
+  <h1>ขั้นที่ 2 · เปิด SO<span class="en"> · 第二步 开 SO（销售单）</span></h1>
+  <div class="sub">หลัง QT อนุมัติ และ<b>ลูกค้าให้ PO แล้ว (จะทำจริง)</b> → เปิดใบ QT เดิมนั้น <b>ใส่เลข SO</b> แล้วบันทึก → <b>คุณพอลอนุมัติ</b> → SO เปิดจริง เข้าสายผลิต
+    <span class="th">QT 批准后、而且<b>客户给了 PO（真的要做了）</b>→ 打开原来那张 QT 单，<b>填上 SO 号</b>保存 →<b>Paul 批准</b>→ SO 正式开，进生产。</span></div>
+  <div class="meta">
+    <span class="chip who">👤 ผู้ทำ · 谁做：ฝ่ายขาย 业务员</span>
+    <span class="chip">🕐 ลูกค้าให้ PO / ยืนยันสั่งทำ · 客户给 PO / 确认下单后</span>
+  </div>
+
+  <div class="flow">
+    <div class="f"><div class="k">✅ QT อนุมัติ</div><div class="v">ลูกค้าให้ PO<br><span style="font-size:11px;font-weight:600;color:var(--muted)">QT 批准 + 客户给 PO</span></div></div>
+    <div class="arw">→</div>
+    <div class="f b"><div class="k">🅱 ใส่เลข SO</div><div class="v">กรอก SO → บันทึก<br><span style="font-size:11px;font-weight:600;color:var(--muted)">填 SO 号 → 保存</span></div></div>
+    <div class="arw">→</div>
+    <div class="f"><div class="k">✅ คุณพอลอนุมัติ</div><div class="v">SO เปิด → เข้าผลิต<br><span style="font-size:11px;font-weight:600;color:var(--muted)">Paul 批 → 进生产</span></div></div>
+  </div>
+
+  <!-- ===================== 门槛 · 开 SO 前必须齐 ===================== -->
+  <div class="sec" style="margin-top:30px;">
+    <div class="sec-h"><span class="tag" style="background:var(--green)">✓</span>ก่อนเปิด SO ต้องครบ 3 อย่าง<span class="en" style="color:var(--green)"> · 开 SO 前必须齐这 3 样</span></div>
+    <div class="sec-sub">ขาดข้อไหนเปิด SO ไม่ได้ (หรือต้องไปทางพิเศษ)<span class="zh">缺哪一样都开不了 SO（或要走特殊通道）。</span></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:10px;margin-top:4px;">
+      <div style="display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 1px 3px rgba(0,0,0,.04);">
+        <span style="width:21px;height:21px;border-radius:6px;border:2px solid var(--green);color:var(--green);background:var(--green-soft);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex:none;">1</span>
+        <div style="flex:1;min-width:0;"><div style="font-size:14px;font-weight:800;">QT อนุมัติแล้ว</div><span style="display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:2px;">QT 已经被（经理）批准</span></div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1.6px solid var(--brand);border-radius:12px;padding:12px 14px;box-shadow:0 1px 3px rgba(0,0,0,.04);">
+        <span style="width:21px;height:21px;border-radius:6px;border:2px solid var(--brand);color:var(--brand);background:var(--brand-soft);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex:none;">2</span>
+        <div style="flex:1;min-width:0;"><div style="font-size:14px;font-weight:800;">มี <span class="hl">PO จากลูกค้า</span> <span style="font-weight:600;color:var(--muted);font-size:11.5px;">(บังคับ)</span></div><span style="display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:2px;">客户的 <b style="color:var(--brand)">PO（必须）</b>。没有 PO → 只能走特殊通道（见 B 区）。</span></div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 1px 3px rgba(0,0,0,.04);">
+        <span style="width:21px;height:21px;border-radius:6px;border:2px solid var(--green);color:var(--green);background:var(--green-soft);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex:none;">3</span>
+        <div style="flex:1;min-width:0;"><div style="font-size:14px;font-weight:800;">แบบ + PO อัปเข้าศูนย์ไฟล์ครบ</div><span style="display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:2px;">设计图 + PO 都已传进「文件中心」</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== PART A · 填 SO 号开单 ===================== -->
+  <div class="sec B">
+    <div class="sec-h"><span class="tag">A</span>ใส่เลข SO เปิดงาน (ในระบบ)<span class="en"> · 填 SO 号开单（在系统）</span></div>
+    <div class="sec-sub">SO ใช้<b>ใบงาน QT เดิม</b> — ไม่ได้เปิดใบใหม่ แค่เปิดใบเดิมมาใส่เลข SO เพิ่ม<span class="zh">开 SO 用的是<b>原来那张 QT 单</b>——不是开新单，只是把原单打开、补上 SO 号。</span></div>
+
+    <div class="step">
+      <div class="step-h"><span class="step-n">A1</span><div class="step-t">เปิดใบงาน QT นั้น<span class="th">打开那张 QT 单</span></div></div>
+      <div class="cap">เปิดจาก<b>รายการงาน</b> หรือช่อง<b>ค้นหา</b>ด้านบน พิมพ์เลข QT / ชื่อลูกค้า แล้วกดเข้าใบงาน — เหมือนเปิดใบงานทั่วไป
+        <span class="th">从「工作清单」，或最上面的「找单」框搜 QT 号/客户名，点进那张单——和平时打开任何单一样。</span></div>
+      <div class="shotph">📸 รอภาพหน้าจอ · 待截图<span>ช่องค้นหาด้านบน + รายการงาน (เปิดใบ QT เดิม)<br>截图：顶部找单框 / 工作清单（打开原 QT 单的样子）</span></div>
+    </div>
+
+    <div class="step">
+      <div class="step-h"><span class="step-n">A2</span><div class="step-t">ตรวจศูนย์ไฟล์: แบบ + PO ครบ<span class="th">查文件中心：设计图 + PO 齐</span></div></div>
+      <div class="cap">เข้า <b>📎 ศูนย์ไฟล์</b> ในใบงาน เช็กว่า <span class="hl">แบบ</span> และ <span class="hl">PO</span> อัปครบแล้ว · ถ้ายังไม่ครบ อัปให้ครบก่อน (หน้าจอศูนย์ไฟล์เหมือนขั้นที่ 1 · B2)
+        <span class="th">进单里的 📎 文件中心，确认「设计图」和「PO」都传齐了。没齐先补齐（文件中心的样子同第一步 B2）。</span></div>
+    </div>
+
+    <div class="step">
+      <div class="step-h"><span class="step-n">A3</span><div class="step-t">ใส่เลข SO + วันที่ SO<span class="th">填 SO 号 + SO 日期</span></div></div>
+      <div class="cap">กรอก <b>เลข SO</b> ในช่องเลขที่เอกสาร + <b>วันที่ SO</b> · <span class="hl">ใส่เลข SO = รับงานจริงแล้ว</span> (ตอนเปิด QT ช่องนี้เว้นว่าง ตอนนี้ถึงใส่)
+        <span class="th">在单号栏填上 <b>SO 号</b> + <b>SO 日期</b>。<b style="color:var(--brand)">填了 SO 号 = 正式接单了</b>（开 QT 时这格是空的，现在才填）。</span></div>
+      <div class="shotph">📸 รอภาพหน้าจอ · 待截图<span>ช่องกรอกเลข SO + วันที่ SO บนใบงาน<br>截图：单上填 SO 号 + SO 日期的那一栏</span></div>
+    </div>
+
+    <div class="step">
+      <div class="step-h"><span class="step-n">A4</span><div class="step-t">ต้องมี ผู้รับผิดชอบ + วันติดตั้ง/ส่งของ<span class="th">必须有 负责人 + 安装/送货日期</span></div></div>
+      <div class="cap">เปิด SO <b>ต้องมีผู้รับผิดชอบ</b> (เลือกให้ครบ) และ <b>ต้องมีวันที่</b>: งานติดตั้งใส่ <b>วันติดตั้ง</b> · ไม่ติดตั้งใส่ <b>วันส่งของ</b> · ไม่งั้นบันทึกไม่ผ่าน
+        <span class="th">开 SO <b>必须有负责人</b>（选齐）和<b>必须有日期</b>：要安装的填<b>安装日期</b>，不安装的填<b>送货日期</b>——否则存不过。</span></div>
+      <div class="shotph">📸 รอภาพหน้าจอ · 待截图<span>ช่องผู้รับผิดชอบ + วันติดตั้ง/ส่งของ<br>截图：负责人栏 + 安装/送货日期栏</span></div>
+    </div>
+
+    <div class="step">
+      <div class="step-h"><span class="step-n">A5</span><div class="step-t">⚠ กรอกครบแล้ว กด「บันทึก」ครั้งเดียว<span class="th">全部填完 · 按一次「保存」</span></div></div>
+      <div class="cap">กรอก/แก้ครบแล้ว กดไอคอน<b>สีแดง「บันทึก 💾」มุมขวาบน</b> <b>ครั้งเดียว</b> — <b>ไม่งั้นข้อมูลอาจไม่ถูกบันทึก</b>!
+        <span class="th">全部填好/改好后，点右上角红色「保存 💾」图标存<b>一次</b>（不是每改一处都存），不然资料可能没存上！</span></div>
+      <div class="shotph">📸 รอภาพหน้าจอ · 待截图<span>ปุ่มสีแดง「บันทึก 💾」มุมขวาบน<br>截图：右上角红色「保存 💾」按钮</span></div>
+    </div>
+  </div>
+
+  <div class="savewarn"><span class="ic">⚠️</span><div><span class="t">กฎทอง: กรอก/แก้ครบทั้งหมดแล้ว กด「บันทึก」ครั้งเดียว!</span>
+    <span class="th">黄金规矩：全部填完/改完，按一次「保存」！不是每改一处都存，不然资料可能没存上。</span></div></div>
+
+  <!-- ===================== PART B · Paul 批准开 SO ===================== -->
+  <div class="sec C" style="margin-top:30px;">
+    <div class="sec-h"><span class="tag">B</span>คุณพอลอนุมัติเปิด SO<span class="en"> · Paul 批准开 SO</span></div>
+    <div class="sec-sub">บันทึกแล้วระบบเช็ก「ด่านเปิดงาน」ให้อัตโนมัติ — ผ่านด่านถึงเปิด SO จริง<span class="zh">保存后系统自动查「开单门槛」——过了门槛才正式开 SO。</span></div>
+
+    <div class="step">
+      <div class="step-h"><span class="step-n">B1</span><div class="step-t">มี PO → เข้าคิวให้คุณพอลอนุมัติ<span class="th">有 PO → 进 Paul 审批队列</span></div></div>
+      <div class="cap">ถ้ามี <b>PO ครบ</b> ตามด่าน — SO เข้าคิว <b>「รออนุมัติเปิด SO」</b> ให้คุณพอลกดอนุมัติ · อนุมัติแล้ว <span class="hl">SO เปิดจริง</span> เข้าสายผลิต
+        <span class="th">如果 <b>PO 齐</b>（过门槛）——SO 进「待批准开 SO」队列，由 Paul 点批准。批准后 <b style="color:var(--blue)">SO 正式开</b>，进生产线。</span></div>
+      <div class="shotph">📸 รอภาพหน้าจอ · 待截图<span>การ์ด「รออนุมัติเปิด SO」ที่คุณพอลกดอนุมัติ<br>截图：Paul 看到的「待批准开 SO」卡片 + 批准按钮</span></div>
+    </div>
+
+    <div class="step">
+      <div class="step-h"><span class="step-n">B2</span><div class="step-t">ไม่มี PO → ทางพิเศษ (เข้าการ์ดให้เจ้าของอนุมัติ)<span class="th">没有 PO → 特殊通道（进审批卡给老板批）</span></div></div>
+      <div class="cap">ยังไม่มี PO แต่จำเป็นต้องเปิด → ทางพิเศษ: ต้อง <b>เซ็นใบเสนอราคากลับ + มัดจำ</b> แล้วเข้า<b>การ์ดอนุมัติพิเศษ</b>ให้เจ้าของ/คุณพอลตัดสิน · <b>ไม่ใช่เปิดเองได้เลย</b>
+        <span class="th">还没 PO 但必须开 → 走特殊通道：要<b>客户签回报价单 + 收押金</b>，然后进<b>特殊审批卡</b>给老板/Paul 定——<b>不是自己就能开</b>。</span></div>
+      <div class="shotph">📸 รอภาพหน้าจอ · 待截图<span>การ์ด「ทางพิเศษ / รออนุมัติพิเศษ」(เคสไม่มี PO)<br>截图：没 PO 时的「特殊通道/特殊审批」卡片</span></div>
+    </div>
+
+    <div class="step">
+      <div class="step-h"><span class="step-n">B3</span><div class="step-t">อนุมัติแล้ว → เข้าขั้นผลิต / จัดซื้อ<span class="th">批准后 → 进生产 / 采购</span></div></div>
+      <div class="cap">คุณพอล/เจ้าของอนุมัติแล้ว → SO เปิดจริง ใบงานวิ่งเข้า<b>สายผลิต (派工)</b> ต่อ — จบหน้าที่ฝ่ายขายขั้นเปิด SO
+        <span class="th">Paul/老板批准后 → SO 正式开，单子流进<b>生产派工</b>——业务员开 SO 这步就完成了。</span></div>
+    </div>
+  </div>
+
+  <div class="gate"><span class="ic">🚪</span><div><span class="t">ด่านเปิด SO: ต้องมี PO · ไม่งั้นต้อง เซ็นใบเสนอราคากลับ + มัดจำ + คุณพอลอนุมัติ</span>
+    <span class="th">开 SO 门槛：必须有 PO。没有 PO 就要「签回报价单 + 押金 + Paul 批准」走特殊通道，不能直接开。</span></div></div>
+
+  <div class="tip">💡 <b>สำคัญ</b>: SO ใช้ใบ QT เดิม (ไม่เปิดใหม่) · <b>ใส่เลข SO = รับงานจริง</b> · ต้องมี <b>ผู้รับผิดชอบ + วันที่ (ติดตั้ง/ส่งของ)</b> · ด่าน = <b>ต้องมี PO</b> · บันทึกเสร็จรอ<b>คุณพอลอนุมัติ</b>ถึงเข้าผลิต
+    <span class="th">💡 重点：开 SO 用原来的 QT 单（不开新的）。<b>填了 SO 号 = 正式接单</b>。必须有<b>负责人 + 日期（安装/送货）</b>。门槛=<b>必须有 PO</b>。保存后等 <b>Paul 批准</b>才进生产。</span></div>
+
+  <div class="next"><span class="arw">→</span><div>ขั้นต่อไป: <b>ขั้นที่ 3 · ติดตั้ง / ส่งของ</b> (ฝ่ายผลิต/จัดซื้อ รับช่วงต่อ)
+    <span class="th">下一步：第三步 · 安装 / 送货（生产 / 采购 接手）</span></div></div>
+
+  <hr class="hr">
+
+<section aria-label="ภาพประกอบช่อง SO · SO字段参考图"><h2>ภาพประกอบช่อง SO · SO 字段参考图</h2><figure class="tutorial-shot">
+<a href="images/order-navigation.png" target="_blank" rel="noopener" aria-label="ขยายภาพ · 放大图片">
+<img src="images/order-navigation.png" alt="แถบนำทางภายในใบงาน ใช้ไปส่วน SO · 工单导航，可跳到 SO" loading="lazy">
+</a>
+<figcaption>แถบนำทางภายในใบงาน ใช้ไปส่วน SO · 工单导航，可跳到 SO<br>ภาพจากฟอร์มว่างในระบบจริง · 实际系统空白表单截图<br>กดภาพเพื่อขยาย · 点击放大</figcaption>
+</figure><figure class="tutorial-shot">
+<a href="images/so-fields.png" target="_blank" rel="noopener" aria-label="ขยายภาพ · 放大图片">
+<img src="images/so-fields.png" alt="ช่องเลข SO วันที่ และสาขา · SO 单号、日期及分店" loading="lazy">
+</a>
+<figcaption>ช่องเลข SO วันที่ และสาขา · SO 单号、日期及分店<br>ภาพจากฟอร์มว่างในระบบจริง · 实际系统空白表单截图<br>กดภาพเพื่อขยาย · 点击放大</figcaption>
+</figure></section>
+<nav aria-label="อ่านต่อ · 继续阅读"><a href="install-delivery.html">③ ติดตั้ง / 安装</a> · <a href="billing-payment.html">④ วางบิล / 收款</a></nav>
+  <div class="foot">คู่มือการใช้งาน HONGTA Tracker · 鸿达 使用手册<br>ขั้นที่ 2「เปิด SO」: QT อนุมัติ + ลูกค้าให้ PO → เปิดใบเดิมใส่เลข SO → คุณพอลอนุมัติ → เข้าผลิต</div>
+</div>
+</body></html>

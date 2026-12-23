@@ -1,0 +1,3 @@
+#!/bin/sh
+command -v node >/dev/null 2>&1 || { echo "Node.js is required to commit. Install it from https://nodejs.org"; exit 1; }
+node tools/guard.mjs commit && node tools/verify.mjs --staged

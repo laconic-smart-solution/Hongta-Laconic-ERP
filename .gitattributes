@@ -1,0 +1,5 @@
+# Shell scripts must keep LF endings or they fail outside Windows.
+.githooks/* text eol=lf
+mvnw text eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf

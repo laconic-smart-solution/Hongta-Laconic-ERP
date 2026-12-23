@@ -1,0 +1,593 @@
+/* ============ LOGIN ============ */
+.login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1a1f2c 0%, #2d1f24 100%);
+  padding: 20px;
+}
+.login-card {
+  background: white;
+  padding: 40px 36px;
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+.brand { margin-bottom: 28px; }
+.brand-mark {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 12px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 26px;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 12px rgba(184,35,47,.3);
+}
+.brand-mark.small {
+  width: 40px;
+  height: 40px;
+  font-size: 16px;
+  border-radius: 10px;
+  margin: 0;
+}
+.brand-logo {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 12px;
+  border-radius: 14px;
+  object-fit: cover;
+  display: block;
+  box-shadow: 0 4px 12px rgba(184,35,47,.25);
+}
+.brand-logo.small {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  margin: 0;
+  box-shadow: none;
+}
+.brand h1 { margin: 10px 0 4px; font-size: 22px; font-weight: 600; }
+.brand p { margin: 0; color: var(--text-muted); font-size: 13px; }
+
+.btn-google {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  background: white;
+  border: 1px solid var(--border);
+  font-weight: 500;
+  font-size: 15px;
+}
+.btn-google:hover { background: #f9fafb; box-shadow: var(--shadow); }
+.login-note { margin-top: 16px; font-size: 12px; color: var(--text-muted); line-height: 1.7; }
+
+/* 🔑 ฟอร์มเข้าระบบด้วยอีเมล+รหัสผ่าน (2026-08-20) · 邮箱+密码登录表单 */
+.login-form { text-align: left; display: flex; flex-direction: column; gap: 6px; }
+.login-form label {
+  font-size: 12.5px; font-weight: 600; color: var(--text-muted);
+  margin-top: 8px;
+}
+.login-form input[type="email"],
+.login-form input[type="password"],
+.login-form input[type="text"] {
+  width: 100%; padding: 11px 12px; font-size: 15px;
+  border: 1px solid var(--border); border-radius: 9px;
+  background: #fff; color: inherit; font-family: inherit;
+}
+.login-form input:focus {
+  outline: none; border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(184,35,47,.12);
+}
+/* ช่องรหัสผ่าน + ปุ่มลูกตา (กันพิมพ์ผิดแล้วไม่รู้ตัว) · 密码框 + 小眼睛 */
+.pw-field { position: relative; }
+.pw-field input { padding-right: 44px !important; }
+.pw-field button {
+  position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+  border: none; background: transparent; cursor: pointer;
+  font-size: 17px; line-height: 1; padding: 6px 8px; opacity: .55;
+}
+.pw-field button:hover { opacity: 1; }
+.btn-login-main {
+  width: 100%; margin-top: 16px; padding: 13px;
+  background: var(--primary); color: #fff; border: none; border-radius: 9px;
+  font-size: 15.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+}
+.btn-login-main:hover { background: var(--primary-dark); box-shadow: var(--shadow); }
+.btn-login-main:disabled { opacity: .6; cursor: default; }
+.login-links {
+  margin-top: 14px; display: flex; align-items: center; justify-content: center;
+  gap: 8px; flex-wrap: wrap;
+}
+.login-links button {
+  border: none; background: transparent; cursor: pointer; padding: 2px;
+  font-size: 12.5px; font-weight: 600; color: var(--primary);
+  text-decoration: underline; font-family: inherit;
+}
+.login-links .sep { color: var(--border); font-size: 12px; }
+
+/* ============ APP LAYOUT (Sidebar + Main) ============ */
+.main-app { min-height: 100vh; }
+.app-layout {
+  display: block;
+  min-height: 100vh;
+}
+.sidebar {
+  background: #fafbfc;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 18px 12px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.brand-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 10px 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+.brand-box img {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+.brand-name {
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--primary);
+  letter-spacing: 1px;
+  line-height: 1;
+}
+.brand-since {
+  font-size: 9px;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  margin-top: 3px;
+}
+.side-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+.side-nav-item {
+  background: transparent;
+  border: none;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 500;
+  transition: all .15s;
+  position: relative;
+}
+.side-nav-item .ico {
+  width: 20px;
+  text-align: center;
+  font-size: 14px;
+}
+.side-nav-item:hover { background: white; color: var(--primary); }
+.side-nav-item.active {
+  background: var(--primary);
+  color: white;
+}
+.side-nav-item.active:hover { background: var(--primary-dark); color: white; }
+.badge-pill {
+  background: var(--danger);
+  color: white;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-left: auto;
+  font-weight: 600;
+  min-width: 18px;
+  text-align: center;
+}
+.side-nav-item.active .badge-pill { background: white; color: var(--primary); }
+.side-help {
+  padding: 14px 12px;
+  background: linear-gradient(135deg, #fff5f5, #ffe4e6);
+  border-radius: 12px;
+  text-align: center;
+  margin-top: 16px;
+}
+.side-help-icon { font-size: 26px; margin-bottom: 4px; }
+.side-help-title { font-weight: 600; font-size: 13px; }
+.side-help-sub { font-size: 11px; color: var(--text-muted); margin: 4px 0 10px; }
+.btn-help {
+  background: var(--primary);
+  color: white;
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+}
+.btn-help:hover { background: var(--primary-dark); }
+
+.main-area {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Top header */
+.top-header {
+  background: white;
+  padding: 10px 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+.top-header::-webkit-scrollbar { display: none; }
+.page-meta { line-height: 1.2; }
+.page-title { font-weight: 700; font-size: 15px; color: var(--primary); }
+.page-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.top-tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--bg);
+  padding: 4px;
+  border-radius: 10px;
+  margin-left: auto;
+}
+
+/* Workspace switcher (top tier) */
+.ws-tabs {
+  display: flex;
+  gap: 6px;
+  background: var(--bg);
+  padding: 5px;
+  border-radius: 14px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.ws-btn {
+  background: transparent;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all .15s;
+  text-align: left;
+  position: relative;
+  z-index: 10;
+}
+.ws-btn:focus { outline: 2px solid var(--primary); outline-offset: 2px; }
+.page-meta { flex-shrink: 0; }
+.top-actions { flex-shrink: 0; }
+.ws-icon {
+  font-size: 22px;
+  filter: grayscale(.3);
+  transition: filter .15s;
+}
+.ws-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.ws-text b {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+.ws-text small {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+.ws-btn:hover {
+  background: white;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(0,0,0,.08);
+}
+.ws-btn:active { transform: translateY(0); }
+.ws-btn.active {
+  background: var(--primary);
+  box-shadow: 0 2px 8px rgba(184,35,47,.3);
+}
+.ws-btn.active .ws-icon { filter: none; }
+.ws-btn.active .ws-text b { color: white; }
+.ws-btn.active .ws-text small { color: rgba(255,255,255,.85); }
+.ws-btn * { pointer-events: none; }
+
+/* ปุ่ม util (ประวัติ / ตั้งค่า) บนหัว — บังคับ row เดียว */
+.util-tabs {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 6px;
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+}
+.util-tabs > * { flex-shrink: 0; }
+.util-tabs .tab-dropdown {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.util-btn {
+  background: var(--bg);
+  border: none;
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  transition: all .15s;
+  white-space: nowrap;
+  height: 40px;
+  line-height: 1;
+}
+.util-btn:hover {
+  background: white;
+  box-shadow: 0 2px 6px rgba(0,0,0,.08);
+  transform: translateY(-1px);
+}
+.util-btn.active {
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 2px 8px rgba(184,35,47,.3);
+}
+
+/* Sub-tabs (second tier) — 1 บรรทัด ไม่ห่อ */
+.sub-tabs {
+  background: white;
+  padding: 6px 24px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  position: sticky;
+  top: 64px;
+  z-index: 40;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.sub-tabs::-webkit-scrollbar { height: 4px; }
+.sub-tabs::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+.sub-tabs .tab-btn {
+  background: transparent;
+  padding: 7px 14px;
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 13px;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all .15s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.sub-tabs .tab-btn:hover { background: var(--bg); color: var(--text); }
+.sub-tabs .tab-btn.active {
+  background: var(--primary);
+  color: white;
+}
+.tab-divider {
+  width: 1px;
+  height: 22px;
+  background: var(--border);
+  margin: 0 10px;
+  flex-shrink: 0;
+}
+.sub-tabs .tab-dropdown { flex-shrink: 0; }
+.top-tabs .tab-btn {
+  background: transparent;
+  padding: 6px 14px;
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 13px;
+}
+.top-tabs .tab-btn:hover { background: white; color: var(--text); }
+.top-tabs .tab-btn.active { background: var(--primary); color: white; }
+
+/* dropdown ในแถบ tab — slide-down ลื่นๆ ไม่ขยับ layout */
+.tab-dropdown { position: relative; }
+.tab-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.12), 0 4px 8px rgba(0,0,0,.06);
+  min-width: 220px;
+  padding: 6px;
+  z-index: 100;
+  display: flex !important;
+  flex-direction: column;
+  transform-origin: top right;
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  visibility: visible;
+  transition: transform .18s cubic-bezier(.16,.84,.44,1), opacity .18s, visibility .18s;
+}
+/* override .hidden — ใช้ opacity/transform แทน display:none เพื่อให้มี transition */
+.tab-dropdown-menu.hidden {
+  display: flex !important;
+  transform: translateY(-6px) scale(.96);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.tab-dd-item {
+  background: transparent;
+  border: none;
+  text-align: left;
+  padding: 11px 14px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  cursor: pointer;
+  color: var(--text);
+  font-family: inherit;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background .12s, color .12s, transform .12s, padding-left .12s;
+}
+.tab-dd-item:hover {
+  background: linear-gradient(90deg, #fff5f5, transparent);
+  color: var(--primary);
+  padding-left: 18px;
+}
+.tab-dd-item.active {
+  background: var(--primary);
+  color: white;
+}
+.tab-dd-item.active:hover {
+  background: var(--primary-dark);
+  color: white;
+  padding-left: 14px;
+}
+/* ลูกศรชี้ขึ้นบน dropdown */
+.tab-dropdown-menu::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  right: 24px;
+  width: 12px;
+  height: 12px;
+  background: white;
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  transform: rotate(45deg);
+}
+.top-actions { display: flex; align-items: center; gap: 16px; }
+.bell {
+  background: var(--bg);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  position: relative;
+  font-size: 18px;
+  border: none;
+  cursor: pointer;
+}
+.bell:hover { background: #ffe4e6; }
+.bell-dot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: var(--danger);
+  color: white;
+  font-size: 9px;
+  padding: 2px 5px;
+  border-radius: 10px;
+  font-weight: 700;
+  min-width: 16px;
+}
+
+/* ============ Old topbar — keep some helpers ============ */
+.topbar {
+  background: white;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.topbar-left { display: flex; align-items: center; gap: 10px; }
+.topbar-title { font-weight: 600; font-size: 15px; line-height: 1; }
+.topbar-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+.topbar-nav { display: flex; gap: 4px; flex: 1; }
+.tab-btn {
+  background: transparent;
+  padding: 8px 14px;
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.tab-btn:hover { background: var(--bg); color: var(--text); }
+.tab-btn.active { background: var(--primary); color: white; }
+
+.topbar-right { display: flex; align-items: center; gap: 12px; }
+.user-info { display: flex; align-items: center; gap: 8px; }
+.user-avatar { width: 32px; height: 32px; border-radius: 50%; }
+.user-name { font-size: 13px; font-weight: 500; }
+.btn-logout {
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  padding: 4px 8px;
+}
+.btn-logout:hover { color: var(--danger); }
+
+/* ============ TOOLBAR ============ */
+.toolbar {
+  padding: 14px 20px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: var(--bg);
+  flex-wrap: wrap;
+}
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  font-weight: 500;
+}
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-secondary {
+  background: white;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover { background: var(--bg); }
+.btn-danger {
+  background: var(--danger);
+  color: white;
+}
+.search-input { flex: 1; min-width: 220px; max-width: 360px; }
+.filter-select { width: auto; min-width: 140px; }
+
+/* ============ TAB PANELS ============ */
+.tab-panel { padding: 20px; flex: 1; }
+

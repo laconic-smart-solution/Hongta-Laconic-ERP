@@ -1,0 +1,2 @@
+#!/bin/sh
+node tools/guard.mjs push && node tools/verify.mjs </dev/null

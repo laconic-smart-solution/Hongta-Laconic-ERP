@@ -1,0 +1,104 @@
+{
+  "workspaces": {
+    "billing": {
+      "title": "Billing & Collection",
+      "zh": "账单收款",
+      "subtitle": "开票收钱"
+    },
+    "rr": {
+      "title": "RR",
+      "zh": "安装",
+      "subtitle": "安装团队"
+    },
+    "docflow": {
+      "title": "QT-IV Flow",
+      "zh": "单据流程",
+      "subtitle": "开票"
+    },
+    "warehouse": {
+      "title": "库存部",
+      "zh": "库存部",
+      "subtitle": "入库 / 出库 / 余额"
+    },
+    "petty": {
+      "title": "Petty cash",
+      "zh": "备用金",
+      "subtitle": "核销"
+    }
+  },
+  "tabs": {
+    "dashboard": "Dashboard",
+    "dashboard_zh": "仪表盘",
+    "outstanding": "Outstanding",
+    "outstanding_zh": "应付汇总",
+    "workpath": "Work path",
+    "workpath_zh": "工作流程",
+    "board": "Pipeline",
+    "board_zh": "流程",
+    "list": "List",
+    "list_zh": "清单",
+    "workflow": "Special steps",
+    "workflow_zh": "特殊流程",
+    "issues": "Issues",
+    "issues_zh": "问题",
+    "commission": "Commission",
+    "commission_zh": "佣金时限",
+    "prodboard": "Production board",
+    "prodboard_zh": "生产分派看板",
+    "installers": "Installers",
+    "installers_zh": "安装团队",
+    "subcontractors": "Subcontractors",
+    "subcontractors_zh": "分包商/供应商",
+    "products": "Products",
+    "products_zh": "产品库",
+    "warehouse": "Warehouse",
+    "warehouse_zh": "库存",
+    "petty": "Petty cash",
+    "petty_zh": "备用金",
+    "qtrriv": "Dashboard",
+    "qtrriv_zh": "仪表盘",
+    "qtrriv_list": "Job list",
+    "qtrriv_list_zh": "工作清单",
+    "qtrriv_urgent": "Urgent",
+    "qtrriv_urgent_zh": "紧急事项"
+  },
+  "utils": {
+    "followups": "Follow-ups",
+    "followups_zh": "工作跟进",
+    "assistant": "AI assistant",
+    "assistant_zh": "AI助理",
+    "activity": "Activity",
+    "activity_zh": "历史",
+    "customers": "Customers",
+    "customers_zh": "客户",
+    "groups": "Groups",
+    "groups_zh": "分组",
+    "users": "Users",
+    "users_zh": "用户管理",
+    "support": "技术支持",
+    "support_zh": "技术支持",
+    "integrations": "Integrations",
+    "integrations_zh": "集成",
+    "online_docs": "在线 QT/SO",
+    "online_docs_zh": "在线单号",
+    "erp_codes": "ERP 编码",
+    "erp_codes_zh": "ERP编码",
+    "accounting": "会计",
+    "accounting_zh": "会计",
+    "department_work": "部门作业",
+    "department_work_zh": "部门作业"
+  },
+  "actions": {
+    "report": "Report issue",
+    "report_zh": "报障",
+    "ops": "Work issues",
+    "ops_zh": "报问题",
+    "signature": "Signature",
+    "signature_zh": "签名",
+    "password": "Password",
+    "password_zh": "密码",
+    "logout": "退出",
+    "new_qt": "+ New QT",
+    "new_qt_zh": "开报价单(QT)"
+  }
+}

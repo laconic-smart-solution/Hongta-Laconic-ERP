@@ -1,0 +1,17 @@
+# 🔒 客户/订单/报表数据 — 绝不上传到 GitHub
+*.xlsx
+*.xls
+*.csv
+
+# 📚 大手册/文档(减小仓库,不是代码)
+*.docx
+*.pdf
+
+# Firebase 部署缓存 / 本地工具配置
+.firebase/
+.claude/
+node_modules/
+
+# 系统临时文件
+Thumbs.db
+.DS_Store

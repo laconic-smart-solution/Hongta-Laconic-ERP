@@ -1,0 +1,3 @@
+# 🔔 ทุก PR จะ auto-request ให้ Jessie เป็นผู้ตรวจ+อนุมัติ (GitHub ส่งอีเมลแจ้งอัตโนมัติ)
+# 每个 PR 自动请 Jessie 审核 → GitHub 自动发邮件通知她
+* @sunnyxuan3429-Jessie

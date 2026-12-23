@@ -1,0 +1,45 @@
+/* Activity screen, copied from the old client (styles/base.css, components.css, layout.css).
+   Every rule is scoped to .activity-screen so no other page is affected. */
+.activity-screen { font-size: 14px; line-height: 1.5; }
+.activity-screen .breadcrumb,
+.activity-screen .page-h-sub { color: #6b7280; }
+.activity-screen .breadcrumb b { color: #1a1f2c; }
+.activity-screen .zh { font-size: .85em; color: #6b7280; font-weight: 500; margin-left: 4px; }
+.activity-screen .zh-inline { display: inline-block; font-size: .78em; opacity: .7; font-weight: 400; margin-left: 4px; }
+
+.activity-screen .sd-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.activity-screen .sd-kpi { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow-app); position: relative; overflow: hidden; }
+.activity-screen .sd-kpi::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; }
+.activity-screen .sd-kpi.k-total::before { background: #b8232f; }
+.activity-screen .sd-kpi.k-amount::before { background: #2563eb; }
+.activity-screen .sd-kpi.k-done::before { background: #16a34a; }
+.activity-screen .sd-kpi.k-wait::before { background: #d4a24a; }
+.activity-screen .sd-kpi-lbl { font-size: 11px; color: #6b7280; }
+.activity-screen .sd-kpi-val { font-size: 22px; font-weight: 700; margin-top: 2px; }
+.activity-screen .sd-kpi-sub { font-size: 11px; color: #6b7280; margin-top: 2px; }
+
+.activity-screen .sd-filter-bar input,
+.activity-screen .sd-filter-bar select {
+  font-family: inherit; font-size: 14px; line-height: normal; padding: 8px 12px; border: 1px solid var(--border);
+  border-radius: 6px; background: #fff; color: var(--foreground); outline: none; width: 100%;
+}
+.activity-screen .sd-filter-bar input:focus,
+.activity-screen .sd-filter-bar select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(184, 35, 47, .1); }
+.activity-screen .sd-filter-bar .search-input { flex: 1; min-width: 240px; max-width: 360px; }
+.activity-screen .sd-filter-bar .filter-select { width: auto; min-width: 130px; }
+.activity-screen .sd-filter-bar .btn-secondary { font-size: 12px; line-height: normal; }
+
+.activity-screen .sd-table-wrap { background: #fff; border-radius: 12px; box-shadow: var(--shadow-app); overflow: auto; max-height: calc(100vh - 320px); min-height: 300px; position: relative; }
+.activity-screen .sd-table { width: 100%; min-width: 100%; border-collapse: collapse; font-size: 12.5px; white-space: nowrap; }
+.activity-screen .sd-table th { background: var(--background); text-align: left; padding: 12px 14px; font-size: 11px; font-weight: 600; color: var(--muted-foreground); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 2; }
+.activity-screen .sd-table td { padding: 12px 14px; border-bottom: 1px solid var(--background); vertical-align: middle; }
+.activity-screen .sd-table th.num { text-align: right; }
+.activity-screen .sd-table td.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.activity-screen .sd-table th:first-child,
+.activity-screen .sd-table td:first-child { text-align: center; width: 42px; min-width: 42px; }
+.activity-screen .sd-table td small { font-size: smaller; }
+.activity-screen .sd-table tbody tr:hover > td { background: #fff2cc !important; box-shadow: inset 0 1px 0 #f59e0b, inset 0 -1px 0 #f59e0b; }
+.activity-screen .sd-table tbody tr:hover > td:first-child { box-shadow: inset 0 1px 0 #f59e0b, inset 0 -1px 0 #f59e0b, inset 4px 0 0 #f59e0b; }
+.activity-screen .act-badge { font-size: 11px; padding: 3px 10px; border-radius: 4px; font-weight: 600; }
+.activity-screen .sd-empty { padding: 40px; text-align: center; color: #6b7280; }
+.activity-screen .sd-footer { margin-top: 12px; padding: 10px; background: #fff; border-radius: 8px; text-align: center; font-size: 12px; color: #6b7280; box-shadow: var(--shadow-app); font-weight: 600; }

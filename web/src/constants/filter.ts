@@ -1,0 +1,1 @@
+export const FILTER_SELECT_CLASS = "h-auto min-w-[130px] rounded-sm border border-border bg-card px-3 py-2 text-[14px] text-foreground outline-none focus-visible:border-primary focus-visible:ring-[3px] focus-visible:ring-primary/10";

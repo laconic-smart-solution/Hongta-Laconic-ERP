@@ -1,0 +1,84 @@
+:root {
+  --bg: #f5f6f8;
+  --bg-card: #ffffff;
+  --border: #e4e7ec;
+  --text: #1a1f2c;
+  --text-muted: #6b7280;
+  --primary: #b8232f;        /* แดงเข้ม (อินทีเรียสไตล์) */
+  --primary-dark: #8c1a23;
+  --accent: #d4a24a;          /* ทอง */
+  --success: #16a34a;
+  --warning: #f59e0b;
+  --danger: #dc2626;
+  --info: #2563eb;
+  --shadow: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+  --shadow-lg: 0 10px 30px rgba(0,0,0,.08), 0 4px 10px rgba(0,0,0,.04);
+  --radius: 10px;
+  --radius-sm: 6px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.hidden { display: none !important; }
+
+/* ภาษาจีนเสริม — สีเทาเข้ม ตัวเล็กกว่า เพื่อแยกจากไทย/อังกฤษ */
+.zh {
+  font-size: 0.85em;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-left: 4px;
+  letter-spacing: 0;
+}
+.zh-inline {
+  display: inline-block;
+  font-size: 0.78em;
+  color: inherit;
+  opacity: 0.7;
+  font-weight: 400;
+  margin-left: 4px;
+  letter-spacing: 0;
+}
+.tab-btn.active .zh-inline,
+.util-btn.active .zh-inline,
+.ws-btn.active .zh,
+.ws-btn.active small {
+  opacity: 0.9;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 8px 16px;
+  font-size: 14px;
+  transition: all .15s;
+}
+
+input, select, textarea {
+  font-family: inherit;
+  font-size: 14px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: white;
+  color: var(--text);
+  outline: none;
+  width: 100%;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(184,35,47,.1);
+}
+

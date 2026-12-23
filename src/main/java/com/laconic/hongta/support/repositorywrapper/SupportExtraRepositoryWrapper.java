@@ -1,0 +1,9 @@
+package com.laconic.hongta.support.repositorywrapper;
+import com.laconic.hongta.common.Db; import com.laconic.hongta.support.model.QrJob; import com.laconic.hongta.support.repository.SupportExtraRepository;
+import java.util.List; import org.springframework.jdbc.core.namedparam.*; import org.springframework.stereotype.Repository;
+@Repository public class SupportExtraRepositoryWrapper implements SupportExtraRepository {
+    private final NamedParameterJdbcTemplate jdbc; public SupportExtraRepositoryWrapper(NamedParameterJdbcTemplate jdbc) { this.jdbc = jdbc; }
+    public long addQr(Long projectId, String qrCode, String note) { Long id = jdbc.queryForObject("SELECT HT_QR_JOB_SEQ.NEXTVAL FROM DUAL", new MapSqlParameterSource(), Long.class); jdbc.update("INSERT INTO HT_QR_JOB (QR_ID, PROJECT_ID, QR_CODE, STATUS_CODE, NOTE, CREATED_AT) VALUES (:id, :projectId, :qrCode, 'OPEN', :note, SYSDATE)", new MapSqlParameterSource().addValue("id", id).addValue("projectId", projectId).addValue("qrCode", qrCode).addValue("note", note)); return id; }
+    public List<QrJob> qrJobs() { return jdbc.query("SELECT QR_ID, PROJECT_ID, QR_CODE, STATUS_CODE, NOTE, CREATED_AT FROM HT_QR_JOB ORDER BY QR_ID DESC", new MapSqlParameterSource(), (rs, n) -> new QrJob(rs.getLong("QR_ID"), Db.lng(rs,"PROJECT_ID"), Db.str(rs,"QR_CODE"), Db.str(rs,"STATUS_CODE"), Db.str(rs,"NOTE"), Db.getTime(rs,"CREATED_AT"))); }
+    public long addMobile(String email, String device) { Long id = jdbc.queryForObject("SELECT HT_MOBILE_USAGE_SEQ.NEXTVAL FROM DUAL", new MapSqlParameterSource(), Long.class); jdbc.update("INSERT INTO HT_MOBILE_USAGE (USAGE_ID, USER_EMAIL, DEVICE_INFO, CREATED_AT) VALUES (:id, :email, :device, SYSDATE)", new MapSqlParameterSource().addValue("id", id).addValue("email", email).addValue("device", device)); return id; }
+}

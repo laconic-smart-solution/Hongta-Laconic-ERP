@@ -1,0 +1,375 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===== ตัวช่วยตรวจสิทธิ์ · 权限辅助函数 =====
+    function signedIn() { return request.auth != null; }
+    function uid() { return request.auth.uid; }
+    function callerPath() { return /databases/$(database)/documents/users/$(uid()); }
+    function callerExists() { return signedIn() && exists(callerPath()); }
+    function caller() { return get(callerPath()).data; }
+
+    // 👑 ผู้ดูแลถาวร — ต้องตรงกับ SUPER_ADMINS ใน firebase-config.js
+    function isSuper() { return signedIn() && request.auth.token.email in ['thanapornxie@gmail.com']; }
+    function isAdmin() { return isSuper() || (callerExists() && caller().role == 'admin'); }
+
+    // ผู้ใช้เดิมที่ยังไม่ถูกตั้งสิทธิ์ → ทำได้ทุกอย่าง (กันระบบเดิมพัง)
+    function noPerms() {
+      return !callerExists() || !('perms' in caller()) || caller().perms == null;
+    }
+    // ⏳ บัญชีใหม่รอผู้ดูแลอนุมัติ (2026-07-16 门禁) — ยังเขียนข้อมูลไม่ได้จนกว่าจะอนุมัติ
+    function isPending() {
+      return callerExists() && ('pendingApproval' in caller()) && caller().pendingApproval == true;
+    }
+    // ติ๊ก capability หรือยัง (edit / delete / manageCustomers)
+    function capOn(name) {
+      return ('perms' in caller()) && caller().perms != null
+          && ('caps' in caller().perms) && (name in caller().perms.caps)
+          && caller().perms.caps[name] == true;
+    }
+    // 老账号grandfather仍放行, 但「待批准的新账号」不吃grandfather (防陌生账号自注册就能写/导数据)
+    function cap(name) { return isAdmin() || (noPerms() && !isPending()) || capOn(name); }
+
+    // 🚫 ใครแก้「ป้ายแบล็คลิสต์ลูกค้า」ได้ = แอดมิน/คุณพอล/บัญชี/การเงิน — ตรงกับ canDebtForce() ในแอป
+    //    谁能改「黑名单标」= 管理员/Paul/会计/财务 (对齐 app 的 canDebtForce); 配合下面规则只放行改 blacklist 字段
+    function isAcctFinOrPaul() {
+      return isAdmin()
+          || (signedIn() && request.auth.token.email in ['paul.bkk.hd@gmail.com'])
+          || (callerExists() && ('profile' in caller()) && caller().profile != null
+              && ('department' in caller().profile)
+              && (caller().profile.department in ['ฝ่ายบัญชี', 'ฝ่ายการเงิน']));
+    }
+
+    // ===== โครงการ/งาน =====
+    match /projects/{projectId} {
+      allow read:          if signedIn();
+      allow create:        if cap('edit');
+      // ✏️ แก้ได้ถ้ามี edit หรือ editWorkflow (改Capex/GR放单进度)
+      allow update:        if cap('edit') || cap('editWorkflow');
+      allow delete:        if cap('delete');
+    }
+
+    // ===== ฐานข้อมูลลูกค้า =====
+    match /customers/{customerId} {
+      allow read:          if signedIn();
+      allow create:        if cap('manageCustomers') || cap('edit');
+      // ✏️ ปกติ: ต้องมี manageCustomers/edit — 🚫 ยกเว้น「แก้เฉพาะช่อง blacklist (+updatedAt)」บัญชี/การเงิน/พอลทำได้
+      //    黑名单标: 会计/财务/Paul 可改, 但只限 blacklist(+updatedAt) 这两个字段, 其他客户字段仍需 manageCustomers/edit
+      allow update:        if cap('manageCustomers') || cap('edit')
+                           || (isAcctFinOrPaul()
+                               && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['blacklist', 'updatedAt']));
+      allow delete:        if cap('manageCustomers') || cap('delete');
+    }
+
+    // ===== กลุ่มลูกค้า =====
+    match /groups/{groupId} {
+      allow read:          if signedIn();
+      allow create, update: if cap('manageCustomers') || cap('edit');
+      allow delete:        if cap('manageCustomers') || cap('delete');
+    }
+
+    // ===== QT-RR-IV jobs (单据流程) =====
+    match /qrJobs/{jobId} {
+      allow read:          if signedIn();
+      allow create, update: if cap('edit');
+      allow delete:        if cap('delete');
+    }
+
+    // ===== 🔧 安装师傅名单 (采购管理, 全员可读) =====
+    match /installers/{installerId} {
+      allow read:          if signedIn();
+      // 🆕 任何登录员工可新增(生产部现场录入内部师傅收集, owner 2026-09-13); 改/删仍限权限
+      allow create:        if signedIn();
+      allow update:        if cap('edit');
+      allow delete:        if cap('delete') || isAdmin();
+    }
+
+    // 📦 分包商(外包)名单 — 和安装师傅分开; 登录可读+可建(派工收集), 改/删限权限 (owner 2026-10-05)
+    match /subcontractors/{subId} {
+      allow read:          if signedIn();
+      allow create:        if signedIn();
+      allow update:        if cap('edit') || isAdmin();
+      allow delete:        if cap('delete') || isAdmin();
+    }
+
+    match /products/{productId} {
+      allow read:          if signedIn();
+      // 🆕 新增产品(收集): 任何登录员工可建 stub(生产派工遇到新产品自动收集, owner 2026-09-13)
+      allow create:        if signedIn();
+      // 📦 改流程/删产品: admin 或有「manageProducts」打勾(给生产部)
+      allow update, delete: if isAdmin() || cap('manageProducts');
+    }
+
+    // ===== 🛠 技术支持/报障 — 全员可报(create), 只有技术支持/admin 能处理(update) =====
+    match /supportTickets/{ticketId} {
+      allow read:          if signedIn();
+      allow create:        if signedIn();
+      allow update, delete: if isAdmin() || cap('techSupport');
+    }
+
+    // ===== 📷 喷绘外送 email 截图 — 设计外送时存(不塞进订单防爆1MB), 采购可看 (owner 2026-10-23) =====
+    match /osShots/{shotId} {
+      allow read:          if signedIn();
+      allow create:        if signedIn();
+      allow update, delete: if isAdmin() || cap('edit');
+    }
+
+    // ===== 📊 每日登录/刷新统计 — 全员写自己的计数, 只有老板/管理能看 =====
+    match /loginStats/{id} {
+      allow read:          if isAdmin() || cap('managePerms');
+      allow create, update: if signedIn();
+    }
+
+    // ===== 📱 手机使用记录 (留档观察, PR#27) — 手机打开自动记1条; 只有老板/Paul能看, 不可改删 =====
+    match /mobileUsage/{id} {
+      allow read:   if isAdmin() || (signedIn() && request.auth.token.email == 'paul.bkk.hd@gmail.com');
+      allow create: if signedIn();
+      allow update, delete: if false;
+    }
+
+    // ===== 📋 工作跟进 (งานติดตาม) — 派工/跟进, 全员可读, 改状态/备注需 edit =====
+    match /followups/{fuId} {
+      allow read:          if signedIn();
+      allow create, update: if cap('edit');
+      allow delete:        if cap('delete') || isAdmin();
+    }
+
+    // ===== 📚 产品知识库 — 全员可读(搜答案), 入库/改需 edit =====
+    match /productKB/{kbId} {
+      allow read:          if signedIn();
+      allow create, update: if cap('edit');
+      allow delete:        if cap('delete') || isAdmin();
+    }
+    // 待补问题 — 任何登录者可提交; 读/更新(标记完成)需 edit/admin
+    match /productKBAsks/{askId} {
+      allow read:          if signedIn();
+      allow create:        if signedIn();
+      allow update, delete: if cap('edit') || isAdmin();
+    }
+
+    // ===== 💰 价目表 — 全员可读, 改价需 edit =====
+    match /priceItems/{id} {
+      allow read:          if signedIn();
+      allow create, update: if cap('edit');
+      allow delete:        if cap('delete') || isAdmin();
+    }
+    // ===== 🚚 路费(府→区域→费用) — 全员可读, 改需 edit =====
+    match /travelFees/{id} {
+      allow read:          if signedIn();
+      allow create, update: if cap('edit');
+      allow delete:        if cap('delete') || isAdmin();
+    }
+    // ===== 🚨 紧急单额度 (每月配额 urgentQuota/{YYYY-MM}) — 全员可读, 用额度(写)需 edit =====
+    // 🗂 สแนปช็อตจำนวนงานรันรายวัน (หน้ารันงานเขียน · รายงานไลน์ 9 โมงอ่าน) — ตัวนับ ไม่ใช่ข้อมูลใบงาน · 每日跑单数快照
+    match /runDaily/{day} {
+      allow read:          if signedIn();
+      allow create, update: if signedIn();
+      allow delete:        if isAdmin();
+    }
+
+    match /urgentQuota/{month} {
+      allow read:          if signedIn();
+      allow create, update: if cap('edit');
+      allow delete:        if isAdmin();
+    }
+
+    // ===== โปรไฟล์ผู้ใช้ + สิทธิ์ =====
+    // - ทุกคนที่ล็อกอินอ่านได้ (ใช้แสดงผู้รับผิดชอบ/หน้าจัดการผู้ใช้)
+    // - แก้ของตัวเองได้ แต่ห้ามเปลี่ยน role/perms ของตัวเอง (กันยกตัวเป็นผู้ดูแล)
+    // - ผู้ดูแลแก้ของคนอื่นได้ (ตั้งสิทธิ์)
+    function fieldUnchanged(f) {
+      return (f in request.resource.data ? request.resource.data[f] : null)
+          == (f in resource.data ? resource.data[f] : null);
+    }
+    match /users/{userId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && uid() == userId
+          && !('role'  in request.resource.data && request.resource.data.role == 'admin')
+          && !('perms' in request.resource.data && request.resource.data.perms != null)
+          // ⏳ บัญชีใหม่ต้องสร้างแบบ "รออนุมัติ" เสมอ (ยกเว้นผู้ดูแลถาวร) — กันเลี่ยง client แล้วเขียนตรง
+          && (isSuper() || request.resource.data.pendingApproval == true);
+      allow update: if signedIn() && (
+            isAdmin()
+            || (uid() == userId && fieldUnchanged('role') && fieldUnchanged('perms') && fieldUnchanged('officeOnly') && fieldUnchanged('pendingApproval') && fieldUnchanged('extraDepts'))   // 🏢➕ แผนกเสริม แก้ได้เฉพาะแอดมิน
+          );
+      allow delete: if isAdmin();
+    }
+
+    // ===== ประวัติการใช้งาน — เขียนได้ แต่ลบ/แก้ไม่ได้ =====
+    match /activityLog/{logId} {
+      allow read:   if signedIn();
+      allow create: if signedIn();
+      allow update, delete: if false;
+    }
+
+    // ===== 💬 Lumi 助理 — 员工提问(发给老板) =====
+    match /lumiAsks/{askId} {
+      allow read:   if signedIn();
+      allow create: if signedIn();
+      allow update, delete: if isAdmin();
+    }
+    // ===== 💬 Lumi 知识库 — 老板/技术支持解决的问题(自动学习) =====
+    match /lumiKB/{kbId} {
+      allow read:   if signedIn();
+      allow create: if isAdmin() || cap('techSupport');   // 技术员解决报障→自动喂给Lumi学习
+      allow update, delete: if isAdmin();
+    }
+    // ===== 💬 Lumi 提问记录 — 员工问了什么(分析用) =====
+    match /lumiLog/{logId} {
+      allow read:   if isAdmin();
+      allow create: if signedIn();
+      allow update, delete: if false;
+    }
+
+    // ===== 🖼 生产单图片 (压缩后存这里, 不拖慢主列表) =====
+    match /projectImages/{id} {
+      allow read:   if signedIn();
+      allow create, update, delete: if cap('edit') || isAdmin();
+    }
+    // ===== ⚙️ 系统设置 (公司网络IP等) =====
+    // Drive 文件夹 ID — 任何登录用户可写 (上传时共享同一文件夹, 防重复建)
+    match /settings/drive {
+      allow read:  if signedIn();
+      allow write: if signedIn();
+    }
+    // 🔒 公司网络IP — admin + Paul 可改 (IP变全员被锁时 Paul 也能自己加, owner 2026-07-27)
+    match /settings/network {
+      allow read:  if signedIn();
+      allow write: if isAdmin() || (signedIn() && request.auth.token.email == 'paul.bkk.hd@gmail.com');
+    }
+    // 🔢 运行号 counters(付款凭证号等) — 能改单(cap edit)或管师傅 就能生成号; 采购/会计打印付款凭证需写这个 (owner 2026-09-19: 采购打不了凭证 Missing or insufficient permissions)
+    match /settings/counters {
+      allow read:  if signedIn();
+      allow write: if cap('edit') || cap('manageInstallers');
+    }
+    match /settings/{id} {
+      allow read:  if signedIn();
+      allow write: if isAdmin();
+    }
+
+    // ===== 📦 库存物品主档 stockItems (คลังสินค้า·物品主档) — 全员可读; 加/改需入库或edit; 删只有admin =====
+    // 余额不存这里, 由 stockMovements 实时算出 (可追溯) · ยอดคงเหลือคำนวณสดจากสมุดบัญชี ไม่เก็บตายตัว
+    match /stockItems/{itemId} {
+      allow read:          if signedIn();
+      allow create, update: if cap('stockReceive') || cap('stockIssue') || cap('edit');
+      allow delete:        if isAdmin();
+    }
+
+    // ===== 📦 库存流水 stockMovements (การเคลื่อนไหว·流水账) — 全员可读; 入库/出库/审批需对应权限; 不可删(错了红冲) =====
+    // in=入库(低风险) · out=出库(双签: 生产+Paul) · adjust=调整/盘点 · reversalOf=红冲更正
+    match /stockMovements/{movId} {
+      allow read:          if signedIn();
+      allow create:        if cap('stockReceive') || cap('stockIssue') || cap('edit');
+      allow update:        if cap('stockReceive') || cap('stockIssue') || cap('stockApprove') || cap('edit');
+      allow delete:        if isAdmin();
+    }
+
+    // ===== 📦 生产存货任务 stockJobs (งานผลิตเก็บสต็อก) — 独立于 projects, 不污染客户单视图 =====
+    // 显示在生产看板独立区块; 完成→自动入库。读全员; 建/领/完成需入库或edit权限; 删只 admin
+    match /stockJobs/{jobId} {
+      allow read:          if signedIn();
+      allow create, update: if cap('stockReceive') || cap('stockIssue') || cap('edit');
+      allow delete:        if isAdmin();
+    }
+
+    // ===== 📧 邮件对账结论 mailTracking — 云函数(admin)写入; 全员可读; 员工标记「已处理」需 edit =====
+    // 只允许把未处理→已处理(resolved 相关字段), 不能建/删(建=云函数 admin, 绕规则)
+    match /mailTracking/{id} {
+      allow read:   if signedIn();
+      allow update: if cap('edit') || cap('editWorkflow');
+      allow create, delete: if false;
+    }
+
+    // ===== 📋 Lumi 派工记录 lumiTasks — Lumi(admin)在群里派工写入; 全员可读; 标记完成/改需 edit =====
+    match /lumiTasks/{id} {
+      allow read:   if signedIn();
+      allow update: if cap('edit') || cap('editWorkflow');
+      allow create, delete: if false;
+    }
+
+    // ===== 🧾 等开减账单 creditNoteWait — 对账脚本(admin)写入; 全员可读; 会计标「已开」需 edit =====
+    match /creditNoteWait/{id} {
+      allow read:   if signedIn();
+      allow update: if cap('edit') || cap('editWorkflow');
+      allow create, delete: if false;
+    }
+
+    // ===== 💵 เงินสดย่อย · 备用金 (pettyCash ใบเบิก / pettyLedger สมุดเงินเข้า-ออก / pettyConfig ตั้งค่า+เลขรัน) — อั้งเคาะ 2026-10-24 =====
+    // ผู้เบิกเห็นเฉพาะใบตัวเอง · หัวหน้า(pettyApprove) / บัญชี(pettyPay) / ผู้บริหาร เห็นทั้งหมด · สมุดเงินเข้า-ออก เฉพาะบัญชี+ผู้บริหาร ลบไม่ได้ (ผิดต้องกลับรายการ)
+    // 申请人只看自己的单; 主管/财务/老板看全部; 流水只给财务+老板, 不可删(错了红冲)
+    function pcOwner() { return isAdmin() || (signedIn() && request.auth.token.email == 'paul.bkk.hd@gmail.com'); }
+    function pcPay()   { return isAdmin() || (callerExists() && capOn('pettyPay')); }
+    // 📑 คนทำเอกสาร (pettyDoc, พี่อ้อม 2026-10-30): Express / ใบเบิกชดเชย / บันทึกเงินเติม — โอนจ่ายไม่ได้ · 文员: 不能转账
+    function pcDoc()   { return pcPay() || (callerExists() && capOn('pettyDoc')); }
+    function pcStaff() { return pcOwner() || pcDoc() || (callerExists() && capOn('pettyApprove')); }
+    function pcMoneyUnchanged() {
+      return fieldUnchanged('uid') && fieldUnchanged('paidAmount') && fieldUnchanged('paidDate') && fieldUnchanged('reqAmount')
+          && fieldUnchanged('actualAmount') && fieldUnchanged('changeAmount') && fieldUnchanged('diffAmount')
+          && fieldUnchanged('changeBack') && fieldUnchanged('diffPaid');
+    }
+    match /pettyCash/{id} {
+      allow read:   if signedIn() && (resource.data.uid == uid() || pcStaff());
+      allow create: if signedIn() && !isPending() && request.resource.data.uid == uid() && request.resource.data.status == 'head';
+      // ผู้เบิกแก้ใบตัวเองได้ตามขั้น: ก่อนโอน → ส่งใหม่/ยกเลิก · โอนแล้ว → เคลียร์ · อยู่ขั้นเดิม → เปลี่ยนแปลงเอกสาร (ยอดเงินห้ามแตะ)
+      // 申请人按步骤改: 转账前→重交/取消; 已转账→核销; 同一步骤→单据变更(金额不可动)
+      // คนทำเอกสาร: ห้ามแตะยอดเงิน · ทำได้แค่ ใส่ Express (ขั้นเดิม) / เคลียร์แล้ว→ใบเบิกชดเชย / ผู้บริหารผ่านแล้ว→เบิกคืนแล้ว
+      allow update: if pcOwner() || pcPay() || (callerExists() && capOn('pettyApprove'))
+        || (pcDoc() && pcMoneyUnchanged()
+            && (request.resource.data.status == resource.data.status
+                || (resource.data.status == 'cleared' && request.resource.data.status == 'batch')
+                || (resource.data.status == 'refill' && request.resource.data.status == 'reimbursed')))
+        || (signedIn() && resource.data.uid == uid()
+          && fieldUnchanged('uid') && fieldUnchanged('paidAmount') && fieldUnchanged('paidDate')
+          && (
+            (resource.data.status in ['head', 'rejected', 'owner', 'pay'] && request.resource.data.status in ['head', 'cancelled'])
+            || (resource.data.status == 'clear' && request.resource.data.status in ['change', 'cleared', 'diff', 'diffHead'])
+            || (resource.data.status == 'ownerRejected' && request.resource.data.status == 'cleared'
+                && fieldUnchanged('reqAmount') && fieldUnchanged('actualAmount') && fieldUnchanged('changeAmount') && fieldUnchanged('diffAmount')
+                && fieldUnchanged('changeBack') && fieldUnchanged('diffPaid'))
+            || (request.resource.data.status == resource.data.status && resource.data.status in ['clear', 'change', 'diff', 'diffHead', 'cleared', 'ownerRejected', 'reimbursed']
+                && fieldUnchanged('reqAmount') && fieldUnchanged('actualAmount') && fieldUnchanged('changeAmount') && fieldUnchanged('diffAmount')
+                && fieldUnchanged('changeBack') && fieldUnchanged('diffPaid'))
+          ));
+      allow delete: if isAdmin();
+    }
+    match /pettyLedger/{id} {
+      allow read:           if pcDoc() || pcOwner();
+      allow create, update: if pcPay();
+      // คนทำเอกสาร: ลงเงินเติมจากใบเบิกชดเชย + แก้เลข Express เท่านั้น · 文员: 只能登记补充入账+改Express号
+      allow create: if pcDoc() && request.resource.data.type == 'topup' && request.resource.data.kind == 'refill'
+                    && request.resource.data.dir == 'in' && request.resource.data.batchId is string
+                    && get(/databases/$(database)/documents/pettyBatches/$(request.resource.data.batchId)).data.status == 'approved';
+      allow update: if pcDoc() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['expressNo']);
+      allow delete:         if false;
+    }
+    // 📦 ใบเบิกชดเชย (รอบ 2) — บัญชีสร้าง · ผู้บริหารตรวจ · ลบไม่ได้ · 补充单: 财务建, 老板审, 不可删
+    match /pettyBatches/{id} {
+      allow read:   if pcDoc() || pcOwner();
+      allow create: if pcPay() || (pcDoc() && request.resource.data.status == 'review');
+      allow update: if pcPay() || pcOwner()
+        || (pcDoc() && resource.data.status == 'approved' && request.resource.data.status == 'refilled');
+      allow delete: if false;
+    }
+    // 🔗 ลิงก์คนนอกเว็บ (รอบ 3) — บัญชีสร้าง/ปิด/รีเซ็ต PIN · หน้าลิงก์คุยผ่าน Cloud Function pettyLink เท่านั้น (ไม่อ่าน/เขียนตรง)
+    //    链接: 财务建/停用/重置PIN; 外部页面只走云函数 pettyLink, 不直接读写
+    match /pettyLinks/{id} {
+      allow read:  if pcPay() || pcOwner();
+      allow write: if pcPay();
+    }
+    // 🖼 รูปที่คนนอกถ่ายส่ง (ย่อแล้ว) — Cloud Function เขียน · คนในเว็บที่เกี่ยวข้องอ่าน · 外部上传的压缩图片
+    match /pettyShots/{id} {
+      allow read:  if pcStaff();
+      allow write: if false;
+    }
+    // 🔒 PIN ลิงก์อนุมัติ (pettyLinkSecrets) — ไม่มี match = ปิดหมด มีแต่ Cloud Function เข้าถึง · PIN 只有云函数能读写
+    match /pettyConfig/{id} {
+      allow read:  if signedIn();
+      allow write: if pcPay() || (id == 'counter' && signedIn() && !isPending());
+    }
+
+    // ข้อมูลอื่นปิดหมด
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: hongta-api
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 30MB
+  datasource:
+    url: ${HONGTA_DB_URL}
+    username: ${HONGTA_DB_USER}
+    password: ${HONGTA_DB_PASSWORD}
+    driver-class-name: oracle.jdbc.OracleDriver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 1
+      connection-timeout: 10000
+      data-source-properties:
+        oracle.jdbc.J2EE13Compliant: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+  web:
+    resources:
+      static-locations: file:./client/
+
+server:
+  port: 8088
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+hongta:
+  super-admins: ${HONGTA_SUPER_ADMINS:}
+  file-service:
+    url: ${FILE_SERVICE_URL:}
+    upload-path: ${FILE_SERVICE_UPLOAD_PATH:/upload}
+    file-path: ${FILE_SERVICE_FILE_PATH:/file}
+    app-root: ${FILE_SERVICE_APP_ROOT:hongta}
+    environment: ${CURRENT_ENVIRONMENT:}
+  dashboard:
+    # "Today" in the card rules is this time zone's date.
+    time-zone: ${HONGTA_DASHBOARD_TIME_ZONE:Asia/Bangkok}
+    # Parallel GraalJS contexts for /dashboard/summary under load.
+    engine-pool-size: ${HONGTA_DASHBOARD_ENGINE_POOL_SIZE:2}
+  jwt:
+    secret: ${HONGTA_JWT_SECRET}
+    ttl-minutes: ${HONGTA_JWT_TTL_MINUTES:720}

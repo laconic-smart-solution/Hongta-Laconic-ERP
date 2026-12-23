@@ -1,0 +1,104 @@
+{
+  "workspaces": {
+    "billing": {
+      "title": "Billing & Collection",
+      "zh": "账单收款",
+      "subtitle": "วางบิล / รับเงิน"
+    },
+    "rr": {
+      "title": "RR",
+      "zh": "安装",
+      "subtitle": "ทีมช่างติดตั้ง"
+    },
+    "docflow": {
+      "title": "QT-IV Flow",
+      "zh": "单据流程",
+      "subtitle": "ติดตั้ง / เซ็น / ออก IV · 安装·签字"
+    },
+    "warehouse": {
+      "title": "ฝ่ายคลังสินค้า",
+      "zh": "库存部",
+      "subtitle": "รับเข้า / จ่ายออก / คงเหลือ · 入库·出库"
+    },
+    "petty": {
+      "title": "เงินสดย่อย",
+      "zh": "备用金",
+      "subtitle": "ขออนุมัติจ่าย / โอน / เคลียร์ · 申请·转账"
+    }
+  },
+  "tabs": {
+    "dashboard": "Dashboard",
+    "dashboard_zh": "仪表盘",
+    "outstanding": "สรุปยอดค้าง",
+    "outstanding_zh": "应付汇总",
+    "workpath": "เส้นทางงาน",
+    "workpath_zh": "工作流程",
+    "board": "Pipeline",
+    "board_zh": "流程",
+    "list": "รายการ",
+    "list_zh": "清单",
+    "workflow": "ขั้นตอนพิเศษ",
+    "workflow_zh": "特殊流程",
+    "issues": "ติดปัญหา",
+    "issues_zh": "问题",
+    "commission": "ค่าคอม",
+    "commission_zh": "佣金时限",
+    "prodboard": "กระดานงานผลิต",
+    "prodboard_zh": "生产分派看板",
+    "installers": "ทีมช่างติดตั้ง",
+    "installers_zh": "安装团队",
+    "subcontractors": "ผู้รับเหมา/ซัพพลายเออร์",
+    "subcontractors_zh": "分包商/供应商",
+    "products": "สินค้า/ผลิตภัณฑ์",
+    "products_zh": "产品库",
+    "warehouse": "คลังสินค้า",
+    "warehouse_zh": "库存",
+    "petty": "เงินสดย่อย",
+    "petty_zh": "备用金",
+    "qtrriv": "Dashboard",
+    "qtrriv_zh": "仪表盘",
+    "qtrriv_list": "รายการงาน",
+    "qtrriv_list_zh": "工作清单",
+    "qtrriv_urgent": "สิ่งที่ต้องเร่งทำ",
+    "qtrriv_urgent_zh": "紧急事项"
+  },
+  "utils": {
+    "followups": "งานติดตาม",
+    "followups_zh": "工作跟进",
+    "assistant": "ผู้ช่วย AI",
+    "assistant_zh": "AI助理",
+    "activity": "ประวัติ",
+    "activity_zh": "历史",
+    "customers": "ลูกค้า",
+    "customers_zh": "客户",
+    "groups": "กลุ่ม",
+    "groups_zh": "分组",
+    "users": "จัดการผู้ใช้",
+    "users_zh": "用户管理",
+    "support": "ซัพพอร์ต",
+    "support_zh": "技术支持",
+    "integrations": "Integrations",
+    "integrations_zh": "集成",
+    "online_docs": "เลข QT/SO ออนไลน์",
+    "online_docs_zh": "在线单号",
+    "erp_codes": "รหัส ERP",
+    "erp_codes_zh": "ERP编码",
+    "accounting": "บัญชี",
+    "accounting_zh": "会计",
+    "department_work": "งานแผนก",
+    "department_work_zh": "部门作业"
+  },
+  "actions": {
+    "report": "แจ้งปัญหา",
+    "report_zh": "报障",
+    "ops": "ปัญหาในงาน",
+    "ops_zh": "报问题",
+    "signature": "ลายเซ็น",
+    "signature_zh": "签名",
+    "password": "รหัสผ่าน",
+    "password_zh": "密码",
+    "logout": "ออก",
+    "new_qt": "+ เปิดใบเสนอราคา QT",
+    "new_qt_zh": "开报价单(QT)"
+  }
+}

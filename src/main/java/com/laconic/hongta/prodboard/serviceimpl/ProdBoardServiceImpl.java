@@ -1,0 +1,14 @@
+package com.laconic.hongta.prodboard.serviceimpl;
+import com.laconic.hongta.activity.service.ActivityService; import com.laconic.hongta.common.AccessGuard; import com.laconic.hongta.common.BusinessException; import com.laconic.hongta.common.Db; import com.laconic.hongta.common.NotFoundException;
+import com.laconic.hongta.prodboard.dto.request.ReleaseRequest; import com.laconic.hongta.prodboard.dto.request.ShotRequest; import com.laconic.hongta.prodboard.dto.response.ProdTaskResponse; import com.laconic.hongta.prodboard.model.ProdTask; import com.laconic.hongta.prodboard.repository.ProdBoardRepository; import com.laconic.hongta.prodboard.service.ProdBoardService; import com.laconic.hongta.prodboard.validation.ProdBoardValidator;
+import java.util.List; import org.springframework.stereotype.Service; import org.springframework.transaction.annotation.Transactional;
+@Service public class ProdBoardServiceImpl implements ProdBoardService {
+    private final ProdBoardRepository board; private final ProdBoardValidator validator; private final AccessGuard access; private final ActivityService activity;
+    public ProdBoardServiceImpl(ProdBoardRepository board, ProdBoardValidator validator, AccessGuard access, ActivityService activity) { this.board = board; this.validator = validator; this.access = access; this.activity = activity; }
+    @Transactional(readOnly = true) public List<ProdTaskResponse> list(String status) { access.requirePage("prodboard"); return board.list(Db.blankToNull(status)).stream().map(ProdTaskResponse::from).toList(); }
+    @Transactional public void release(ReleaseRequest request) { access.requireCap("releaseProduction"); board.insertFromProduct(request.projectId(), request.productId()); activity.record("release", "prodboard", request.projectId().toString(), "Release production"); }
+    @Transactional public ProdTaskResponse start(long id) { access.requireAnyCap("edit", "prodOps", "floorOnly"); ProdTask task = require(id); if (!"WAITING".equals(task.statusCode())) throw new BusinessException("Task is not waiting"); board.start(id, access.current().email()); return ProdTaskResponse.from(require(id)); }
+    @Transactional public ProdTaskResponse finish(long id) { access.requireAnyCap("edit", "prodOps", "floorOnly"); ProdTask task = require(id); if (!"RUNNING".equals(task.statusCode())) throw new BusinessException("Task is not running"); board.finish(id, access.current().email()); activity.record("finish", "prodboard", Long.toString(id), task.stepKey()); return ProdTaskResponse.from(require(id)); }
+    @Transactional public long addShot(ShotRequest request) { access.requireCap("edit"); validator.validateShot(request); return board.addShot(request.projectId(), request.stepIndex(), request.fileUrl(), access.current().email()); }
+    private ProdTask require(long id) { return board.find(id).orElseThrow(() -> new NotFoundException("Production task not found")); }
+}

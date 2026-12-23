@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ขั้นที่ 3 ติดตั้ง / ส่งของ · 第三步 · 安装 / 送货</title>
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Sans+Thai:wght@400;600;700&display=swap');
+:root{
+  --brand:#c0392b; --brand-soft:#fbeae7; --ink:#242021; --muted:#6f6763; --ground:#f7f3f1;
+  --card:#ffffff; --line:#e8e1dd; --green:#15803d; --green-soft:#eafaf0; --amber:#b45309; --amber-soft:#fdf4e6;
+  --blue:#1d4ed8; --blue-soft:#eef2ff; --qt:#f2fbf5; --qt-line:#bbe6cb; --red:#b91c1c; --red-soft:#fdecec;
+  --ex:#c2680a; --ex-soft:#fdf0e1;
+}
+:root:not([data-theme="light"]){@media (prefers-color-scheme:dark){
+  --brand:#f0776a; --brand-soft:#3a201d; --ink:#eee7e3; --muted:#a99f99; --ground:#191615;
+  --card:#231f1e; --line:#3a3432; --green:#4ade80; --green-soft:#17281c; --amber:#f0b866; --amber-soft:#2c2213;
+  --blue:#93b4ff; --blue-soft:#1c2233; --qt:#16241b; --qt-line:#2f4a37; --red:#f0776a; --red-soft:#2c1817;
+  --ex:#f0a861; --ex-soft:#2c1f10;
+}}
+:root[data-theme="dark"]{
+  --brand:#f0776a; --brand-soft:#3a201d; --ink:#eee7e3; --muted:#a99f99; --ground:#191615;
+  --card:#231f1e; --line:#3a3432; --green:#4ade80; --green-soft:#17281c; --amber:#f0b866; --amber-soft:#2c2213;
+  --blue:#93b4ff; --blue-soft:#1c2233; --qt:#16241b; --qt-line:#2f4a37; --red:#f0776a; --red-soft:#2c1817;
+  --ex:#f0a861; --ex-soft:#2c1f10;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font-family:"Noto Sans SC","Noto Sans Thai",system-ui,sans-serif;line-height:1.6;}
+.wrap{max-width:860px;margin:0 auto;padding:26px 16px 60px;}
+.crumb{font-size:12.5px;color:var(--muted);letter-spacing:.03em;margin-bottom:6px;}
+h1{font-size:28px;font-weight:900;margin:2px 0 6px;letter-spacing:-.01em;text-wrap:balance;}
+h1 .en{font-size:16px;font-weight:700;color:var(--brand);}
+.sub{font-size:14px;color:var(--muted);margin-bottom:18px;}
+.sub b{color:var(--ink);}
+.sub .th{display:block;color:var(--muted);margin-top:3px;}
+.meta{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:8px;}
+.chip{font-size:12px;font-weight:700;padding:6px 12px;border-radius:20px;background:var(--card);border:1px solid var(--line);}
+.chip.who{color:var(--brand);border-color:var(--brand);}
+
+/* overview */
+.flow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:18px 0 4px;}
+.flow .f{flex:1 1 150px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:11px 13px;}
+.flow .f .k{font-size:12px;font-weight:800;color:var(--muted);}
+.flow .f .v{font-size:13.5px;font-weight:800;margin-top:2px;}
+.flow .f.a{border-color:var(--ex);} .flow .f.a .k{color:var(--ex);}
+.flow .f.b{border-color:var(--brand);} .flow .f.b .k{color:var(--brand);}
+.flow .arw{align-self:center;color:var(--muted);font-size:17px;font-weight:900;}
+@media(max-width:620px){.flow .arw{display:none;} .flow .f{flex-basis:100%;}}
+
+/* section header */
+.sec{margin:34px 0 0;}
+.sec-h{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:900;margin:0 0 3px;letter-spacing:-.01em;}
+.sec-h .tag{display:inline-flex;align-items:center;justify-content:center;width:31px;height:31px;border-radius:9px;color:#fff;font-size:17px;font-weight:900;flex:none;}
+.sec-h .en{font-size:13.5px;font-weight:700;}
+@media(max-width:560px){.sec-h{flex-wrap:wrap;} .sec-h .en{flex-basis:100%;margin-left:42px;}}
+.sec.A .sec-h .tag{background:var(--ex);} .sec.A .sec-h .en{color:var(--ex);}
+.sec.B .sec-h .tag{background:var(--brand);} .sec.B .sec-h .en{color:var(--brand);}
+.sec-sub{font-size:13px;color:var(--muted);margin:0 0 6px 42px;}
+@media(max-width:560px){.sec-sub{margin-left:0;}}
+
+/* step card */
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px 16px;margin-top:14px;box-shadow:0 1px 3px rgba(0,0,0,.04);}
+.step-h{display:flex;align-items:flex-start;gap:11px;margin-bottom:4px;}
+.step-n{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 6px;border-radius:8px;color:#fff;font-size:13px;font-weight:900;flex:none;}
+.A .step-n{background:var(--ex);} .B .step-n{background:var(--brand);}
+.step-t{font-size:15.5px;font-weight:800;line-height:1.35;}
+.step-t .th{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-top:1px;}
+.cap{font-size:13px;color:var(--ink);margin:4px 0 11px 39px;line-height:1.72;}
+.cap .th{display:block;color:var(--muted);font-size:12px;margin-top:2px;}
+.cap b{color:var(--brand);}
+.cap .hl{background:var(--amber-soft);color:var(--amber);font-weight:700;border-radius:4px;padding:0 5px;}
+@media(max-width:560px){.cap{margin-left:0;}}
+
+/* screenshots */
+.shots{display:flex;flex-wrap:wrap;gap:10px;}
+.shot{flex:1 1 100%;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.06);}
+.shot.sm{flex:1 1 180px;max-width:300px;}
+.shot .bar{height:19px;background:linear-gradient(var(--ground),var(--card));border-bottom:1px solid var(--line);display:flex;align-items:center;gap:4px;padding:0 9px;}
+.shot .bar i{width:7px;height:7px;border-radius:50%;background:var(--line);display:block;}
+.shot img{width:100%;display:block;}
+.scap{font-size:11px;color:var(--muted);text-align:center;padding:5px 8px 7px;font-weight:600;}
+
+/* save warning */
+.savewarn{display:flex;gap:12px;align-items:flex-start;background:var(--red-soft);border:1.6px solid var(--red);border-radius:12px;padding:14px 16px;margin-top:16px;}
+.savewarn .ic{font-size:22px;flex:none;}
+.savewarn .t{font-size:14.5px;font-weight:800;color:var(--red);}
+.savewarn .th{display:block;color:var(--muted);font-size:12.5px;font-weight:600;margin-top:3px;}
+.tip{background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:8px;padding:13px 15px;font-size:13px;margin-top:22px;}
+.tip b{color:var(--amber);}
+.tip .th{display:block;color:var(--muted);font-size:12px;margin-top:5px;}
+.next{background:var(--card);border:1px dashed var(--brand);border-radius:12px;padding:13px 16px;margin-top:18px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:10px;}
+.next .arw{color:var(--brand);font-size:20px;flex:none;}
+.next .th{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:2px;}
+.hr{height:1px;background:var(--line);margin:30px 0 16px;border:0;}
+.foot{font-size:12px;color:var(--muted);text-align:center;line-height:1.7;}
+/* section C · 申请SO (蓝) + 待截图占位 */
+.sec.C .sec-h .tag{background:var(--blue);} .sec.C .sec-h .en{color:var(--blue);}
+.C .step-n{background:var(--blue);}
+.shotph{border:2px dashed var(--blue);border-radius:10px;padding:24px 16px;text-align:center;color:var(--blue);font-weight:800;font-size:13px;background:var(--blue-soft);margin-top:6px;}
+.shotph span{display:block;color:var(--muted);font-weight:600;font-size:11.5px;margin-top:5px;line-height:1.5;}
+
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}a{color:var(--brand)}nav a{padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);text-decoration:none}nav a[aria-current]{font-weight:800;border-color:var(--brand)}.flow{margin-bottom:22px}.note{font-size:12px;color:var(--muted)}.check{padding:12px 16px;background:var(--green-soft);border-radius:10px;margin-top:16px}.step-t .th,.cap .th{line-height:1.7}li{margin:8px 0}@media print{nav{display:none}.step{break-inside:avoid}.wrap{max-width:none;padding:0}body{background:white;color:black}}
+.tutorial-shot{margin:16px 0 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}.tutorial-shot a{display:block;max-width:100%;overflow-x:auto}.tutorial-shot img{display:block;width:auto;max-width:100%;height:auto;margin:0 auto}.tutorial-shot figcaption{padding:10px 12px;font-size:12px;color:var(--muted);line-height:1.7}.tutorial-shot a:focus-visible{outline:3px solid var(--brand);outline-offset:-3px}
+@media(max-width:620px){.tutorial-shot img{max-width:none;margin:0}.tutorial-shot figcaption::after{content:"มือถือเลื่อนภาพซ้าย-ขวาเพื่อดูรายละเอียด · 手机左右滑动查看细节";display:block;margin-top:3px;color:var(--brand);font-weight:600}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<nav aria-label="工作教程 / คู่มือการทำงาน">
+<a href="qt-open.html">① QT</a>
+<a href="so-open.html">② SO</a>
+<a href="install-delivery.html" aria-current="page">③ 安装 / ติดตั้ง</a>
+<a href="billing-payment.html">④ IV / BI / RE</a>
+</nav>
+<div class="crumb">HONGTA 使用手册 · คู่มือการใช้งาน &nbsp;|&nbsp; QT → SO → ติดตั้ง安装 → IV → RE</div>
+<h1>第三步 · 安装 / 送货<span class="en" lang="th"> · ขั้นที่ 3 ติดตั้ง / ส่งของ</span>
+</h1>
+<div class="sub">按 SO 上的实际工作方式安排生产交接、安装或送货，并记录交付情况。<span class="th" lang="th">ดำเนินงานตามประเภทที่ระบุใน SO ตั้งแต่รับช่วงงาน นัดติดตั้งหรือส่งของ จนบันทึกผลส่งมอบ</span></div>
+<div class="meta">
+<span class="chip who">业务 / 生产 / 采购 · ฝ่ายขาย / ผลิต / จัดซื้อ</span>
+<span class="chip">🕐 SO 已送交后 · หลังส่ง SO เข้าฝ่ายที่เกี่ยวข้อง</span>
+</div>
+<p class="note">ภาพใช้แสดงตำแหน่งช่องกรอก ค่าเริ่มต้นในภาพไม่ใช่ข้อมูลที่ต้องกรอกตาม · 截图用于定位字段，默认值仅供参考。</p>
+<p class="note">操作按钮与可编辑字段取决于账号权限。 · ปุ่มและช่องที่แก้ไขได้ขึ้นอยู่กับสิทธิ์ของบัญชี</p>
+<section class="sec">
+<h2 class="sec-h"><span class="tag" style="background:var(--green)">✓</span>开始前要准备的资料<span class="en" style="color:var(--green)" lang="th"> · เตรียมข้อมูลก่อนเริ่ม</span></h2>
+<div class="check">SO、工作类型、安装或送货日期、地点、设计图及交付文件。<br>
+<span lang="th">SO ประเภทงาน วันติดตั้งหรือส่งของ สถานที่ แบบงาน และเอกสารส่งมอบ</span>
+</div>
+</section>
+<p class="note">流程示意（非系统截图） · ผังขั้นตอนประกอบคำอธิบาย (ไม่ใช่ภาพหน้าจอระบบ)</p>
+<div class="flow">
+<div class="f">
+<div class="k">01</div>
+<div class="v">生产交接 · ส่งต่องานผลิต</div>
+</div>
+<div class="f">
+<div class="k">02</div>
+<div class="v">安排日期 · นัดวัน</div>
+</div>
+<div class="f">
+<div class="k">03</div>
+<div class="v">安装 / 送货 · ลงหน้างาน</div>
+</div>
+<div class="f">
+<div class="k">04</div>
+<div class="v">交会计 · ส่งบัญชี</div>
+</div>
+</div>
+<section class="sec B">
+<h2 class="sec-h">
+<span class="tag">A</span>操作步骤 · ขั้นตอนใช้งาน</h2>
+<article class="step">
+<div class="step-h">
+<span class="step-n">1</span>
+<h3 class="step-t">确认工作方式<span class="th" lang="th">ตรวจวิธีดำเนินงาน</span>
+</h3>
+</div>
+<p class="cap">打开 SO，核对「安装」「不安装（要填送货日期）」或「送货」的实际选择及日期。按照实际业务处理。<span class="th" lang="th">เปิด SO ตรวจตัวเลือก「ติดตั้ง」「ไม่ต้องติดตั้ง (ต้องกรอกวันส่ง)」หรือ「ส่งของ」พร้อมวันที่ ให้ตรงกับงานจริง</span>
+</p>
+
+<figure class="tutorial-shot">
+<a href="images/install-delivery-fields.png" target="_blank" rel="noopener" aria-label="ขยายภาพ · 放大图片">
+<img src="images/install-delivery-fields.png" alt="เลือกวิธีดำเนินงานและกรอกวันที่ · 选择安装/送货方式及日期" loading="lazy">
+</a>
+<figcaption>เลือกวิธีดำเนินงานและกรอกวันที่ · 选择安装/送货方式及日期<br>ภาพจากฟอร์มว่างในระบบจริง · 实际系统空白表单截图<br>กดภาพเพื่อขยาย · 点击放大</figcaption>
+</figure>
+</article>
+<article class="step">
+<div class="step-h">
+<span class="step-n">2</span>
+<h3 class="step-t">接收生产完成的工作<span class="th" lang="th">รับช่วงงานที่ผลิตเสร็จ</span>
+</h3>
+</div>
+<p class="cap">需要生产的工作，由生产处理完后交业务。业务在「生产完成·等业务接收」中查看对应工单，确认交付情况再接收。<span class="th" lang="th">งานที่ต้องผลิต ให้ฝ่ายผลิตดำเนินการเสร็จแล้วส่งฝ่ายขาย ฝ่ายขายดูการ์ด「ผลิตเสร็จ รอฝ่ายขายรับ」ตรวจงานที่ส่งมอบก่อนรับงาน</span>
+</p>
+
+<figure class="tutorial-shot">
+<a href="images/order-navigation.png" target="_blank" rel="noopener" aria-label="ขยายภาพ · 放大图片">
+<img src="images/order-navigation.png" alt="เส้นทางและความคืบหน้าภายในใบงาน · 工单流程与进度" loading="lazy">
+</a>
+<figcaption>เส้นทางและความคืบหน้าภายในใบงาน · 工单流程与进度<br>ภาพจากฟอร์มว่างในระบบจริง · 实际系统空白表单截图<br>กดภาพเพื่อขยาย · 点击放大</figcaption>
+</figure>
+</article>
+<article class="step">
+<div class="step-h">
+<span class="step-n">3</span>
+<h3 class="step-t">业务确认日期，采购安排师傅<span class="th" lang="th">ฝ่ายขายยืนยันวัน จัดซื้อจัดช่าง</span>
+</h3>
+</div>
+<p class="cap">安装工作由业务协调日期，采购在「待排师傅」安排人员。工单中的安装师傅由采购填写，业务查看。改期后检查是否进入待重新排师傅列表。<span class="th" lang="th">งานติดตั้งให้ฝ่ายขายประสานวัน และจัดซื้อจัดช่างจากการ์ด「รอจัดช่าง」ช่องช่างติดตั้งให้จัดซื้อเป็นผู้กรอก ฝ่ายขายตรวจดู เมื่อเปลี่ยนวันให้ตรวจว่าต้องจัดช่างใหม่หรือไม่</span>
+</p>
+</article>
+<article class="step">
+<div class="step-h">
+<span class="step-n">4</span>
+<h3 class="step-t">记录实际完成情况<span class="th" lang="th">บันทึกผลตามที่เสร็จจริง</span>
+</h3>
+</div>
+<p class="cap">安装完成后由有权限人员核对师傅与日期，再标记完成。未完成或需返工的项目应记录问题并跟进。<span class="th" lang="th">เมื่อติดตั้งเสร็จ ให้ผู้มีสิทธิ์ตรวจช่างและวันที่ก่อนทำเครื่องหมายเสร็จ งานที่ยังไม่เสร็จหรือต้องแก้ให้บันทึกปัญหาและติดตามต่อ</span>
+</p>
+</article>
+<article class="step">
+<div class="step-h">
+<span class="step-n">5</span>
+<h3 class="step-t">送货工作及交付证据<span class="th" lang="th">งานส่งของและหลักฐานส่งมอบ</span>
+</h3>
+</div>
+<p class="cap">送货或不安装的工作需填写送货日期，并保存交付证明。检查现场照片和送货单等文件是否对应当前 SO。<span class="th" lang="th">งานส่งของหรือไม่ต้องติดตั้งต้องกรอกวันส่งและเก็บหลักฐานส่งมอบ ตรวจรูปหน้างานและใบส่งมอบว่าเป็นของ SO นี้</span>
+</p>
+</article>
+<article class="step">
+<div class="step-h">
+<span class="step-n">6</span>
+<h3 class="step-t">检查文件后交会计<span class="th" lang="th">ตรวจเอกสารก่อนส่งบัญชี</span>
+</h3>
+</div>
+<p class="cap">打开「送会计接收」检查 PO、现场图、送货单及安装完成状态。系统会显示缺件；先补齐，再交会计并检查接收状态。<span class="th" lang="th">เปิด「ส่งบัญชีรับงาน」ตรวจ PO รูปหน้างาน ใบส่งมอบ และสถานะติดตั้ง ระบบจะแสดงรายการที่ยังขาด ให้เติมให้ครบก่อนส่งบัญชีแล้วตรวจสถานะรับงาน</span>
+</p>
+</article>
+</section>
+<aside class="tip">
+<b>注意 · ข้อควรระวัง</b>
+<br>安装完成、交付文件齐全与会计接收是不同的检查点。特殊项目按系统显示的适用条件处理。<span class="th" lang="th">ติดตั้งเสร็จ เอกสารส่งมอบครบ และบัญชีรับงาน เป็นคนละจุดที่ต้องตรวจ งานพิเศษให้ยึดเงื่อนไขที่ระบบแสดงสำหรับใบนั้น</span>
+</aside>
+<section class="check">
+<h2 style="font-size:16px">✓ 完成后检查 · ตรวจหลังทำเสร็จ</h2>
+<p>日期、执行人员、完成状态及交付文件正确，已核对会计交接状态。<br>
+<span lang="th">วันที่ ผู้ดำเนินการ สถานะงาน และเอกสารส่งมอบถูกต้อง พร้อมตรวจสถานะส่งต่อบัญชีแล้ว</span>
+</p>
+</section>
+<p class="note">如果找不到按钮，请确认工单阶段与账号权限，再联系主管。<br>หากไม่พบปุ่ม ให้ตรวจขั้นตอนของใบงานและสิทธิ์บัญชี แล้วประสานหัวหน้างาน</p>
+<nav aria-label="继续阅读 / อ่านบทอื่น">
+<a href="qt-open.html">① QT</a>
+<a href="so-open.html">② SO</a>
+<a href="install-delivery.html" aria-current="page">③ 安装 / ติดตั้ง</a>
+<a href="billing-payment.html">④ IV / BI / RE</a>
+</nav>
+</main>
+</body>
+</html>
